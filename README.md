@@ -2,7 +2,7 @@
 
 For the no-slip linearisation about the parabolic profile in a circular pipe, the supremum of the real parts of the modal eigenvalues is strictly negative at every positive Reynolds number. The analytic semigroup gives exponential decay in the energy norm for every square-integrable solenoidal initial velocity with zero normal trace. At each fixed Reynolds number one estimate holds on the infinite pipe and for all axial periods. It allows transient growth and gives no explicit rate.
 
-Paper: (link to be added)
+Paper: ([doi:10.5281/zenodo.25445398](https://doi.org/10.5281/zenodo.25445398))
 
 ## Contents
 

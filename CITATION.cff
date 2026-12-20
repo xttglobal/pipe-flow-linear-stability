@@ -17,3 +17,14 @@ keywords:
   - "interval arithmetic"
   - "analytic semigroups"
   - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Linear stability of Hagen–Poiseuille flow at every Reynolds number"
+  authors:
+    - given-names: Julius
+      family-names: Chandler
+      affiliation: XTT
+      orcid: "https://orcid.org/0009-0002-4023-0380"
+  doi: "10.5281/zenodo.25445398"
+  url: "https://doi.org/10.5281/zenodo.25445398"
+  year: 2026
