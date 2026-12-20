@@ -1,0 +1,20 @@
+direct.cpp: OK
+direct.sh: OK
+input.py: OK
+../wall-scalar/check/tiles.txt.gz: OK
+../replay/plane.hpp: OK
+../replay/propagate.hpp: OK
+../replay/model.hpp: OK
+../replay/build.sh: OK
+../replay/finite.hpp: OK
+partition 0 6000
+controls refused
+pass 0 1 0.45062196206470928 0
+pass 6000 1 0.27710519801496414 0
+pass 12000 3 0.46624407871852513 300
+pass 18000 3 0.50223780478334346 300
+pass 24000 3 0.79087007396595621 300
+pass 30000 3 0.54610572450297601 300
+pass 36000 1 0.055593117212661594 0
+tiles 7 calls 15 FAIL 0 seconds 0.530
+== done

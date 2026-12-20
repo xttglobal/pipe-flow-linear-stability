@@ -1,0 +1,25 @@
+guard.sh: OK
+verify.cpp: OK
+flow.py: OK
+guard-build.sh: OK
+input.py: OK
+feed.py: OK
+../wall-scalar/check/tiles.txt.gz: OK
+bounds.hpp: OK
+../contour/core/flow.hpp: OK
+../contour/core/plane.hpp: OK
+guarded.py: OK
+../replay/finite.hpp: OK
+partition 0 6000
+ae908c6593a95bb4e9cbe378aa8acd2c8ad3594fdf9249197473f71fa25df53e  ../../direct.log
+absolute floor passed
+controls refused
+pass 0 1
+pass 6000 1
+pass 12000 2
+pass 18000 2
+pass 24000 6
+pass 30000 10
+pass 36000 1
+tiles 7 leaves 11 extra 6 refined 0 calls 23 FAIL 0 seconds 0.640
+== done

@@ -1,0 +1,44 @@
+wall.sh: OK
+wall.cpp: OK
+wall.hpp: OK
+plane.hpp: OK
+propagate.hpp: OK
+model.hpp: OK
+../contour/low/coeff.hpp: OK
+build.sh: OK
+== root caphigh
+root cap 1 n 0 ctrl 0 ord 15 divs 64 [0,1] [8,49] [35,128] [0,1] stride 1 part 0 of 1
+progress 2048 calls 1792 extra 0 sec 89.1342
+progress 4096 calls 3812 extra 0 sec 179.318
+progress 6144 calls 5793 extra 0 sec 268.635
+progress 8192 calls 7806 extra 0 sec 361.895
+progress 10240 calls 9787 extra 0 sec 461.134
+progress 12288 calls 11835 extra 0 sec 561.12
+progress 14336 calls 13831 extra 0 sec 661.581
+progress 16384 calls 15874 extra 0 sec 765.843
+progress 18432 calls 17922 extra 0 sec 862.985
+progress 20480 calls 19970 extra 0 sec 967.54
+progress 22528 calls 22018 extra 0 sec 1060.78
+progress 24576 calls 23896 extra 0 sec 1143.81
+progress 26624 calls 25813 extra 0 sec 1227.22
+progress 28672 calls 27861 extra 0 sec 1322.64
+progress 30720 calls 29786 extra 0 sec 1412.57
+progress 32768 calls 31746 extra 0 sec 1502.56
+progress 34816 calls 33743 extra 0 sec 1596.4
+progress 36864 calls 35791 extra 0 sec 1689.48
+progress 38912 calls 37775 extra 0 sec 1778.66
+progress 40960 calls 39723 extra 0 sec 1861.46
+progress 43008 calls 41771 extra 0 sec 1935.76
+progress 45056 calls 43819 extra 0 sec 2042.3
+progress 47104 calls 45867 extra 0 sec 2150.65
+progress 49152 calls 47915 extra 0 sec 2259.9
+progress 51200 calls 49963 extra 0 sec 2366.88
+progress 53248 calls 52011 extra 0 sec 2437.98
+progress 55296 calls 54059 extra 0 sec 2500.21
+progress 57344 calls 56107 extra 0 sec 2561.93
+progress 59392 calls 58155 extra 0 sec 2623.52
+progress 61440 calls 60047 extra 0 sec 2680.35
+leaves 63064 checked 63064 empty 1421 extra 0 calls 61643 seconds 2729.226
+controls refused
+== done
+== complete

@@ -1,0 +1,77 @@
+check.sh: OK
+check_energy.py: OK
+n1.boxes: OK
+n10.boxes: OK
+n2.boxes: OK
+n3.boxes: OK
+n4.boxes: OK
+n5.boxes: OK
+n6.boxes: OK
+n7.boxes: OK
+n8.boxes: OK
+n9.boxes: OK
+n1.log: OK
+n10.log: OK
+n2.log: OK
+n3.log: OK
+n4.log: OK
+n5.log: OK
+n6.log: OK
+n7.log: OK
+n8.log: OK
+n9.log: OK
+j01 > 240417/100000: True (J0 lower bound 0.000340378 at x*, x*^2 = 5.78003339 > 5.78)
+coverage: point True, line True; 17 point intervals, 35 line boxes
+point alpha=0 [-0.0005, 0.0073125]: 4 sub-boxes, 0.3s
+point alpha=0 [0.0073125, 0.01903125]: 4 sub-boxes, 0.3s
+point alpha=0 [0.01903125, 0.036609375]: 4 sub-boxes, 0.3s
+point alpha=0 [0.036609375, 0.062976562]: 5 sub-boxes, 0.4s
+point alpha=0 [0.062976562, 0.10252734]: 8 sub-boxes, 0.6s
+point alpha=0 [0.10252734, 0.16185352]: 8 sub-boxes, 0.6s
+point alpha=0 [0.16185352, 0.20634814]: 4 sub-boxes, 0.3s
+point alpha=0 [0.20634814, 0.27309009]: 8 sub-boxes, 0.6s
+point alpha=0 [0.27309009, 0.32314655]: 4 sub-boxes, 0.3s
+point alpha=0 [0.32314655, 0.39823123]: 8 sub-boxes, 0.6s
+point alpha=0 [0.39823123, 0.45454475]: 8 sub-boxes, 0.6s
+point alpha=0 [0.45454475, 0.53901502]: 8 sub-boxes, 0.7s
+point alpha=0 [0.53901502, 0.60236772]: 8 sub-boxes, 0.7s
+point alpha=0 [0.60236772, 0.69739678]: 8 sub-boxes, 0.7s
+point alpha=0 [0.69739678, 0.76866857]: 8 sub-boxes, 0.7s
+point alpha=0 [0.76866857, 0.87557626]: 16 sub-boxes, 1.5s
+point alpha=0 [0.87557626, 0.92864198]: 8 sub-boxes, 0.7s
+line lam=-1/2000 [0, 0.015625]: 1 sub-boxes, 0.1s
+line lam=-1/2000 [0.015625, 0.0390625]: 2 sub-boxes, 0.2s
+line lam=-1/2000 [0.0390625, 0.07421875]: 4 sub-boxes, 0.4s
+line lam=-1/2000 [0.07421875, 0.12695312]: 4 sub-boxes, 0.4s
+line lam=-1/2000 [0.12695312, 0.20605469]: 8 sub-boxes, 0.9s
+line lam=-1/2000 [0.20605469, 0.32470703]: 8 sub-boxes, 0.8s
+line lam=-1/2000 [0.32470703, 0.50268555]: 16 sub-boxes, 1.7s
+line lam=-1/2000 [0.50268555, 0.76965332]: 32 sub-boxes, 3.6s
+line lam=-1/2000 [0.76965332, 1.170105]: 102 sub-boxes, 11.5s
+line lam=-1/2000 [1.170105, 1.3202744]: 32 sub-boxes, 3.7s
+line lam=-1/2000 [1.3202744, 1.5455284]: 51 sub-boxes, 6.0s
+line lam=-1/2000 [1.5455284, 1.714469]: 32 sub-boxes, 3.7s
+line lam=-1/2000 [1.714469, 1.9678798]: 32 sub-boxes, 3.8s
+line lam=-1/2000 [1.9678798, 2.1579379]: 19 sub-boxes, 2.2s
+line lam=-1/2000 [2.1579379, 2.4430251]: 32 sub-boxes, 3.9s
+line lam=-1/2000 [2.4430251, 2.6568404]: 16 sub-boxes, 1.9s
+line lam=-1/2000 [2.6568404, 2.9775635]: 32 sub-boxes, 3.9s
+line lam=-1/2000 [2.9775635, 3.2181058]: 32 sub-boxes, 3.9s
+line lam=-1/2000 [3.2181058, 3.5789192]: 32 sub-boxes, 3.9s
+line lam=-1/2000 [3.5789192, 3.8495293]: 32 sub-boxes, 3.9s
+line lam=-1/2000 [3.8495293, 4.2554445]: 64 sub-boxes, 8.1s
+line lam=-1/2000 [4.2554445, 4.5598808]: 64 sub-boxes, 8.2s
+line lam=-1/2000 [4.5598808, 4.7882081]: 32 sub-boxes, 4.1s
+line lam=-1/2000 [4.7882081, 5.1306989]: 64 sub-boxes, 8.5s
+line lam=-1/2000 [5.1306989, 5.3875671]: 64 sub-boxes, 8.4s
+line lam=-1/2000 [5.3875671, 5.7728694]: 128 sub-boxes, 16.8s
+line lam=-1/2000 [5.7728694, 6.0618461]: 105 sub-boxes, 13.9s
+line lam=-1/2000 [6.0618461, 6.4953111]: 128 sub-boxes, 17.2s
+line lam=-1/2000 [6.4953111, 6.8204099]: 128 sub-boxes, 17.4s
+line lam=-1/2000 [6.8204099, 7.0642339]: 128 sub-boxes, 17.6s
+line lam=-1/2000 [7.0642339, 7.4299701]: 256 sub-boxes, 36.0s
+line lam=-1/2000 [7.4299701, 7.7042722]: 150 sub-boxes, 21.1s
+line lam=-1/2000 [7.7042722, 8.1157253]: 256 sub-boxes, 36.8s
+line lam=-1/2000 [8.1157253, 8.4243151]: 256 sub-boxes, 36.4s
+line lam=-1/2000 [8.4243151, 8.74]: 256 sub-boxes, 36.2s
+{"mode": "cert", "n": 1, "Re": "81", "lam0": "-1/2000", "a0": "0", "a1": "437/50", "at": "0", "boxes": "./n1.boxes", "coverage_point": true, "coverage_line": true, "accepted_subboxes": 2719, "fails": [], "problems": [], "ok": true, "evals": 10772, "K_max_used": 61, "time_s": 356.7, "maxrss_MB": 28, "j01_bound": true}

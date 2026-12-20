@@ -1,0 +1,38 @@
+core.sh: OK
+build.sh: OK
+core.cpp: OK
+model.hpp: OK
+plane.hpp: OK
+propagate.hpp: OK
+../contour/core/sections.log: OK
+../contour/low/axis.log: OK
+finite.hpp: OK
+low 0 n 1 face 0 leaves 278 checked 278 calls 278 extra 0 sec 1.541
+low 0 n 1 face 1 leaves 836 checked 836 calls 836 extra 0 sec 4.488
+low 0 n 1 face 2 leaves 904 checked 904 calls 904 extra 0 sec 4.868
+low 0 n 1 face 3 leaves 1294 checked 1294 calls 1294 extra 0 sec 6.954
+low 0 n 2 face 0 leaves 1595 checked 1595 calls 1595 extra 0 sec 8.541
+low 0 n 2 face 1 leaves 1823 checked 1823 calls 1823 extra 0 sec 9.73
+low 0 n 2 face 2 leaves 1850 checked 1850 calls 1850 extra 0 sec 9.874
+low 0 n 2 face 3 leaves 2028 checked 2028 calls 2028 extra 0 sec 10.81
+low 0 n 3 face 0 leaves 2356 checked 2356 calls 2356 extra 0 sec 12.54
+low 0 n 3 face 1 leaves 2487 checked 2487 calls 2487 extra 0 sec 13.22
+low 0 n 3 face 2 leaves 2502 checked 2502 calls 2502 extra 0 sec 13.3
+low 0 n 3 face 3 leaves 2599 checked 2599 calls 2599 extra 0 sec 13.81
+low 0 n 4 face 0 leaves 2959 checked 2959 calls 2959 extra 0 sec 15.68
+low 0 n 4 face 1 leaves 3026 checked 3026 calls 3026 extra 0 sec 16.03
+low 0 n 4 face 2 leaves 3036 checked 3036 calls 3036 extra 0 sec 16.08
+low 0 n 4 face 3 leaves 3102 checked 3102 calls 3102 extra 0 sec 16.43
+low 0 n 5 face 0 leaves 3502 checked 3502 calls 3502 extra 0 sec 18.58
+low 0 n 5 face 1 leaves 3542 checked 3542 calls 3542 extra 0 sec 18.79
+low 0 n 5 face 2 leaves 3548 checked 3548 calls 3548 extra 0 sec 18.82
+low 0 n 5 face 3 leaves 3589 checked 3589 calls 3589 extra 0 sec 19.04
+low 0 n 6 face 0 leaves 4095 checked 4095 calls 4095 extra 0 sec 21.86
+low 0 n 6 face 1 leaves 4109 checked 4109 calls 4109 extra 0 sec 21.93
+low 0 n 6 face 2 leaves 4112 checked 4112 calls 4112 extra 0 sec 21.95
+low 0 n 6 face 3 leaves 4134 checked 4134 calls 4134 extra 0 sec 22.06
+low 1 n 1 face 1 leaves 4286 checked 4286 calls 4286 extra 0 sec 22.87
+low 1 n 1 face 2 leaves 4313 checked 4313 calls 4313 extra 0 sec 23.01
+low 1 n 1 face 3 leaves 4469 checked 4469 calls 4469 extra 0 sec 23.88
+controls refused
+== done

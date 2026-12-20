@@ -1,0 +1,15 @@
+zero.sh: OK
+axisymmetric.cpp: OK
+build.sh: OK
+model.hpp: OK
+../n0-real/real.log: OK
+finite.hpp: OK
+stride 1
+sign -1 cap 0 leaves 32768 checked 32768 probes 32768 extra 0 time 36.766
+sign -1 cap 1 leaves 23433 checked 56201 probes 56201 extra 0 time 63.416
+sign 1 cap 0 leaves 61652 checked 117853 probes 117853 extra 0 time 132.08
+sign 1 cap 1 leaves 59129 checked 176982 probes 176982 extra 0 time 198.17
+unchanged control passed
+control 1 rejected
+control 2 rejected
+== done

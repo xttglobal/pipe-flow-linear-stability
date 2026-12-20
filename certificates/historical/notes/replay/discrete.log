@@ -1,0 +1,40 @@
+wall.sh: OK
+wall.cpp: OK
+wall.hpp: OK
+plane.hpp: OK
+propagate.hpp: OK
+model.hpp: OK
+../contour/low/coeff.hpp: OK
+build.sh: OK
+== root cap1tight
+root cap 1 n 1 ctrl 0 ord 15 divs 64 [0,1] [0.866,2] [35,128] [0,1] stride 1 part 0 of 1
+progress 2048 calls 1953 extra 0 sec 97.0177
+progress 4096 calls 4001 extra 0 sec 193.563
+progress 6144 calls 6022 extra 0 sec 285.724
+progress 8192 calls 8033 extra 0 sec 384.037
+progress 10240 calls 10070 extra 0 sec 479.162
+progress 12288 calls 12118 extra 0 sec 572.103
+progress 14336 calls 14166 extra 0 sec 663.782
+leaves 15480 checked 15480 empty 170 extra 0 calls 15310 seconds 719.5858
+controls refused
+== done
+== root cap2
+root cap 1 n 2 ctrl 0 ord 15 divs 64 [0,1] [0.866,2] [35,128] [0,1] stride 1 part 0 of 1
+progress 2048 calls 1965 extra 0 sec 99.2894
+progress 4096 calls 4013 extra 0 sec 196.867
+progress 6144 calls 6057 extra 0 sec 303.432
+progress 8192 calls 8045 extra 0 sec 401.17
+progress 10240 calls 10093 extra 0 sec 500.025
+progress 12288 calls 12141 extra 0 sec 600.876
+progress 14336 calls 14189 extra 0 sec 695.506
+leaves 16116 checked 16116 empty 147 extra 0 calls 15969 seconds 775.3768
+controls refused
+== done
+== root cap3
+root cap 1 n 3 ctrl 0 ord 15 divs 64 [0,1] [0.866,2] [35,128] [0,1] stride 1 part 0 of 1
+progress 2048 calls 1959 extra 0 sec 85.3563
+progress 4096 calls 3942 extra 0 sec 177.233
+leaves 5675 checked 5675 empty 166 extra 0 calls 5509 seconds 250.7112
+controls refused
+== done
+== complete

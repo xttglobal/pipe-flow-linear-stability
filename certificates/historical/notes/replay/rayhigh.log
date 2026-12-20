@@ -1,0 +1,46 @@
+wall.sh: OK
+wall.cpp: OK
+wall.hpp: OK
+plane.hpp: OK
+propagate.hpp: OK
+model.hpp: OK
+../contour/low/coeff.hpp: OK
+build.sh: OK
+== root rayhigh
+root ray 1 n 0 ctrl 0 ord 15 divs 64 [0,1] [2,49] [0,0.5] [0,1] stride 1 part 0 of 1
+progress 2048 calls 2039 extra 0 sec 92.0928
+progress 4096 calls 4087 extra 0 sec 182.724
+progress 6144 calls 6126 extra 0 sec 273.658
+progress 8192 calls 8159 extra 0 sec 363.455
+progress 10240 calls 10207 extra 0 sec 451.581
+progress 12288 calls 12255 extra 0 sec 534.846
+progress 14336 calls 14303 extra 0 sec 617.935
+progress 16384 calls 16351 extra 0 sec 725.824
+progress 18432 calls 18399 extra 0 sec 834.235
+progress 20480 calls 20431 extra 0 sec 941.863
+progress 22528 calls 22473 extra 0 sec 1039.22
+progress 24576 calls 24505 extra 0 sec 1101.67
+progress 26624 calls 26553 extra 0 sec 1163.77
+progress 28672 calls 28474 extra 0 sec 1221.08
+progress 30720 calls 30520 extra 0 sec 1282.6
+progress 32768 calls 32568 extra 0 sec 1344.52
+progress 34816 calls 34616 extra 0 sec 1406.1
+progress 36864 calls 36664 extra 0 sec 1467.24
+progress 38912 calls 38712 extra 0 sec 1528.57
+progress 40960 calls 40760 extra 0 sec 1589.69
+progress 43008 calls 42808 extra 0 sec 1651.18
+progress 45056 calls 44856 extra 0 sec 1712.32
+progress 47104 calls 46904 extra 0 sec 1774.02
+progress 49152 calls 48952 extra 0 sec 1835.24
+progress 51200 calls 51000 extra 0 sec 1896.41
+progress 53248 calls 53048 extra 0 sec 1957.7
+progress 55296 calls 55096 extra 0 sec 2027.67
+progress 57344 calls 57144 extra 0 sec 2101.44
+progress 59392 calls 59192 extra 0 sec 2175.94
+progress 61440 calls 61240 extra 0 sec 2261.12
+progress 63488 calls 63288 extra 0 sec 2345.76
+progress 65536 calls 65336 extra 0 sec 2431.25
+leaves 65589 checked 65589 empty 200 extra 0 calls 65389 seconds 2433.51
+controls refused
+== done
+== complete

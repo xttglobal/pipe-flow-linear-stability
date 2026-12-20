@@ -1,0 +1,17 @@
+identities.py: OK
+identities.sh: OK
+outer/axis.hpp: OK
+core/core.hpp: OK
+joint/ray.hpp: OK
+joint/wide.hpp: OK
+joint/cert.cpp: OK
+low/make.py: OK
+axis, 12 row identities
+axis, 12 row identities
+ray 18 row identities
+wide 18 row identities
+small 18 row identities
+control rejected core/core.hpp ('axis', True, 0)
+control rejected joint/ray.hpp (False, False, 'fast', 4)
+control rejected joint/wide.hpp (True, False, 'u', 4)
+== done

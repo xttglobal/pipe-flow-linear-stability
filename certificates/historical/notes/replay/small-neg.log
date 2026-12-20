@@ -1,0 +1,19 @@
+wall.sh: OK
+wall.cpp: OK
+wall.hpp: OK
+plane.hpp: OK
+propagate.hpp: OK
+model.hpp: OK
+../contour/low/coeff.hpp: OK
+build.sh: OK
+== root neg-ray
+root ray -1 n 1 ctrl 0 ord 15 divs 64 [0,1] [1,1.732051] [0,0.625] stride 1 part 0 of 1
+leaves 966 checked 966 empty 2 extra 0 calls 964 seconds 21.43996
+controls refused
+== done
+== root neg-cap
+root cap -1 n 1 ctrl 0 ord 15 divs 64 [0,1] [1,1.732051] [49,128] stride 1 part 0 of 1
+leaves 638 checked 638 empty 20 extra 0 calls 618 seconds 13.91069
+controls refused
+== done
+== complete

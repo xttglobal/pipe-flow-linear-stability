@@ -1,0 +1,38 @@
+Energy determinant across 10 orders, 6609 accepted subintervals.
+Compact tiling covers 35 modes and 37554 boxes, removed tile detected.
+partition 0 direct 2348 leaves 5545 independently verified 2348 extra splits 1805
+partition 1 direct 2348 leaves 5579 independently verified 2348 extra splits 1669
+partition 2 direct 2347 leaves 5561 independently verified 2347 extra splits 1720
+partition 3 direct 2347 leaves 5559 independently verified 2347 extra splits 1767
+partition 4 direct 2347 leaves 5439 independently verified 2347 extra splits 1833
+partition 5 direct 2347 leaves 5638 independently verified 2347 extra splits 1714
+partition 6 direct 2347 leaves 5654 independently verified 2347 extra splits 1765
+partition 7 direct 2347 leaves 5593 independently verified 2347 extra splits 1821
+partition 8 direct 2347 leaves 5392 independently verified 2347 extra splits 1699
+partition 9 direct 2347 leaves 5629 independently verified 2347 extra splits 1750
+partition 10 direct 2347 leaves 5635 independently verified 2347 extra splits 1790
+partition 11 direct 2347 leaves 5636 independently verified 2347 extra splits 1761
+partition 12 direct 2347 leaves 5560 independently verified 2347 extra splits 1783
+partition 13 direct 2347 leaves 5557 independently verified 2347 extra splits 1784
+partition 14 direct 2347 leaves 5476 independently verified 2347 extra splits 1696
+partition 15 direct 2347 leaves 5521 independently verified 2347 extra splits 1750
+All 37554 compact boxes accounted for.
+Axisymmetric integral across 4 roots, 176982 verified leaves.
+Regular planes across 27 faces, 4469 verified leaves.
+Generator substitutions matched 78 row identities, three perturbations rejected.
+Contour derivative across 83 roots, 60619 positive, 456 empty.
+Wall neg-ray verified 966 leaves, 2 excluded, 0 extra splits.
+Wall neg-cap verified 638 leaves, 20 excluded, 0 extra splits.
+Wall pos-ray verified 20222 leaves, 66 excluded, 0 extra splits.
+Wall pos-cap verified 25146 leaves, 190 excluded, 0 extra splits.
+Wall rayneg verified 13767 leaves, 641 excluded, 0 extra splits.
+Wall capneg verified 49489 leaves, 2782 excluded, 0 extra splits.
+Wall cap1tight verified 15480 leaves, 170 excluded, 0 extra splits.
+Wall cap2 verified 16116 leaves, 147 excluded, 0 extra splits.
+Wall cap3 verified 5675 leaves, 166 excluded, 0 extra splits.
+Wall caphigh verified 63064 leaves, 1421 excluded, 0 extra splits.
+Wall capmid verified 89492 leaves, 978 excluded, 0 extra splits.
+Wall raylow verified 82547 leaves, 7000 excluded, 0 extra splits.
+Wall rayhigh verified 65589 leaves, 200 excluded, 0 extra splits.
+Wall totals across 13 roots, 448191 leaves, 13783 excluded, 0 extra splits, 434408 sign tests.
+All required computational returns present.

@@ -1,0 +1,54 @@
+wall.sh: OK
+wall.cpp: OK
+wall.hpp: OK
+plane.hpp: OK
+propagate.hpp: OK
+model.hpp: OK
+../contour/low/coeff.hpp: OK
+build.sh: OK
+== root raylow
+root ray 1 n 0 ctrl 0 ord 15 divs 64 [0,1] [0,2] [0,0.5] [0,1] stride 1 part 0 of 1
+progress 2048 calls 1943 extra 0 sec 96.5612
+progress 4096 calls 3957 extra 0 sec 203.225
+progress 6144 calls 5955 extra 0 sec 310.21
+progress 8192 calls 7905 extra 0 sec 415.125
+progress 10240 calls 9584 extra 0 sec 489.779
+progress 12288 calls 11491 extra 0 sec 548.833
+progress 14336 calls 13460 extra 0 sec 608.51
+progress 16384 calls 15140 extra 0 sec 658.835
+progress 18432 calls 17037 extra 0 sec 715.94
+progress 20480 calls 18739 extra 0 sec 766.775
+progress 22528 calls 20738 extra 0 sec 827.303
+progress 24576 calls 22709 extra 0 sec 886.274
+progress 26624 calls 24594 extra 0 sec 942.404
+progress 28672 calls 26604 extra 0 sec 1002.43
+progress 30720 calls 28515 extra 0 sec 1059.58
+progress 32768 calls 30366 extra 0 sec 1115.17
+progress 34816 calls 32395 extra 0 sec 1176.09
+progress 36864 calls 34382 extra 0 sec 1235.72
+progress 38912 calls 36172 extra 0 sec 1289.27
+progress 40960 calls 38030 extra 0 sec 1344.68
+progress 43008 calls 40020 extra 0 sec 1404.3
+progress 45056 calls 41980 extra 0 sec 1473.1
+progress 47104 calls 43552 extra 0 sec 1530.81
+progress 49152 calls 45502 extra 0 sec 1602.73
+progress 51200 calls 47479 extra 0 sec 1681.33
+progress 53248 calls 49396 extra 0 sec 1761.74
+progress 55296 calls 51444 extra 0 sec 1843.91
+progress 57344 calls 53469 extra 0 sec 1928.55
+progress 59392 calls 55476 extra 0 sec 2007.24
+progress 61440 calls 57398 extra 0 sec 2084.62
+progress 63488 calls 59291 extra 0 sec 2161.79
+progress 65536 calls 61145 extra 0 sec 2243.56
+progress 67584 calls 62562 extra 0 sec 2308.24
+progress 69632 calls 64099 extra 0 sec 2378.36
+progress 71680 calls 65805 extra 0 sec 2446.34
+progress 73728 calls 67440 extra 0 sec 2499.47
+progress 75776 calls 69402 extra 0 sec 2561
+progress 77824 calls 71403 extra 0 sec 2624.12
+progress 79872 calls 73206 extra 0 sec 2680.07
+progress 81920 calls 75032 extra 0 sec 2738.45
+leaves 82547 checked 82547 empty 7000 extra 0 calls 75547 seconds 2757.01
+controls refused
+== done
+== complete

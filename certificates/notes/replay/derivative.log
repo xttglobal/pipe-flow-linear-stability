@@ -1,0 +1,100 @@
+derivative.sh: OK
+deriv-build.sh: OK
+derivative.cpp: OK
+forms.py: OK
+model.hpp: OK
+../contour/outer/axis.hpp: OK
+../contour/core/core.hpp: OK
+../contour/joint/ray.hpp: OK
+../contour/joint/wide.hpp: OK
+../contour/joint/cert.cpp: OK
+../contour/low/coeff.hpp: OK
+../contour/low/metric.hpp: OK
+../contour/low/make.py: OK
+finite.hpp: OK
+controls refused
+part a face B n 0 sg 1 pass 64 skip 0 calls 127 depth 11 seconds 0.029 OK
+part a face B n 0 sg -1 pass 42 skip 0 calls 83 depth 8 seconds 0.010 OK
+part a face H n 0 sg 0 pass 123 skip 0 calls 245 depth 11 seconds 0.034 OK
+part a face K n 0 sg 0 pass 583 skip 0 calls 1165 depth 16 seconds 0.160 OK
+part b face C n 1 sg 1 pass 433 skip 0 calls 865 depth 14 seconds 0.122 OK
+part b face C n 2 sg 1 pass 118 skip 0 calls 235 depth 11 seconds 0.033 OK
+part b face C n 3 sg 1 pass 71 skip 0 calls 141 depth 11 seconds 0.020 OK
+part b face C n 4 sg 1 pass 58 skip 0 calls 115 depth 9 seconds 0.016 OK
+part b face C n 5 sg 1 pass 47 skip 0 calls 93 depth 9 seconds 0.013 OK
+part b face C n 6 sg 1 pass 36 skip 0 calls 71 depth 8 seconds 0.010 OK
+part d face C n 1 sg 1 pass 170 skip 0 calls 339 depth 11 seconds 0.048 OK
+part b face C n 1 sg -1 pass 36 skip 0 calls 71 depth 7 seconds 0.008 OK
+part b face C n 2 sg -1 pass 11 skip 0 calls 21 depth 5 seconds 0.003 OK
+part b face C n 3 sg -1 pass 6 skip 0 calls 11 depth 3 seconds 0.002 OK
+part b face C n 4 sg -1 pass 4 skip 0 calls 7 depth 2 seconds 0.001 OK
+part b face C n 5 sg -1 pass 2 skip 0 calls 3 depth 1 seconds 0.000 OK
+part b face C n 6 sg -1 pass 2 skip 0 calls 3 depth 1 seconds 0.000 OK
+part d face C n 1 sg -1 pass 4 skip 0 calls 7 depth 2 seconds 0.001 OK
+part b face C n 1 sg 0 pass 125 skip 0 calls 249 depth 11 seconds 0.034 OK
+part b face C n 2 sg 0 pass 62 skip 0 calls 123 depth 10 seconds 0.017 OK
+part b face C n 3 sg 0 pass 44 skip 0 calls 87 depth 9 seconds 0.012 OK
+part b face C n 4 sg 0 pass 39 skip 0 calls 77 depth 9 seconds 0.010 OK
+part b face C n 5 sg 0 pass 33 skip 0 calls 65 depth 9 seconds 0.009 OK
+part b face C n 6 sg 0 pass 27 skip 0 calls 53 depth 8 seconds 0.007 OK
+part d face C n 1 sg 0 pass 17 skip 0 calls 33 depth 6 seconds 0.005 OK
+part w face X n 0 sg -1 pass 86 skip 6 calls 183 depth 10 seconds 0.012 OK
+part w face T n 0 sg -1 pass 54 skip 11 calls 129 depth 8 seconds 0.012 OK
+part w face R n 0 sg -1 pass 7 skip 0 calls 13 depth 3 seconds 0.001 OK
+part w face Z n 0 sg -1 pass 4 skip 0 calls 7 depth 3 seconds 0.001 OK
+part w face Q n 0 sg -1 pass 14 skip 0 calls 27 depth 5 seconds 0.003 OK
+part l face F n 1 sg -1 pass 477 skip 0 calls 953 depth 14 seconds 0.098 OK
+part l face R n 1 sg -1 pass 61 skip 0 calls 121 depth 7 seconds 0.013 OK
+part l face Z n 1 sg -1 pass 32 skip 0 calls 63 depth 5 seconds 0.007 OK
+part m face F n 0 sg -1 pass 4075 skip 0 calls 8149 depth 19 seconds 0.800 OK
+part m face R n 0 sg -1 pass 68 skip 0 calls 135 depth 8 seconds 0.013 OK
+part m face Z n 0 sg -1 pass 112 skip 0 calls 223 depth 9 seconds 0.023 OK
+part m face F n 1 sg -1 pass 620 skip 4 calls 1247 depth 20 seconds 0.111 OK
+part m face R n 1 sg -1 pass 74 skip 0 calls 147 depth 10 seconds 0.015 OK
+part m face Z n 1 sg -1 pass 96 skip 0 calls 191 depth 8 seconds 0.020 OK
+part m face F n 2 sg -1 pass 485 skip 4 calls 977 depth 17 seconds 0.079 OK
+part m face R n 2 sg -1 pass 68 skip 0 calls 135 depth 8 seconds 0.014 OK
+part m face Z n 2 sg -1 pass 96 skip 0 calls 191 depth 8 seconds 0.020 OK
+part m face F n 3 sg -1 pass 249 skip 8 calls 513 depth 13 seconds 0.038 OK
+part m face R n 3 sg -1 pass 19 skip 0 calls 37 depth 7 seconds 0.004 OK
+part m face Z n 3 sg -1 pass 62 skip 0 calls 123 depth 7 seconds 0.014 OK
+part m face F n 4 sg -1 pass 192 skip 16 calls 415 depth 11 seconds 0.029 OK
+part m face R n 4 sg -1 pass 12 skip 0 calls 23 depth 5 seconds 0.003 OK
+part m face Z n 4 sg -1 pass 46 skip 0 calls 91 depth 6 seconds 0.010 OK
+part m face F n 5 sg -1 pass 135 skip 0 calls 269 depth 10 seconds 0.020 OK
+part m face R n 5 sg -1 pass 5 skip 0 calls 9 depth 3 seconds 0.001 OK
+part m face Z n 5 sg -1 pass 28 skip 0 calls 55 depth 5 seconds 0.006 OK
+part m face F n 6 sg -1 pass 95 skip 0 calls 189 depth 9 seconds 0.014 OK
+part m face R n 6 sg -1 pass 1 skip 0 calls 1 depth 0 seconds 0.000 OK
+part m face Z n 6 sg -1 pass 16 skip 0 calls 31 depth 4 seconds 0.003 OK
+part w face X n 0 sg 1 pass 567 skip 86 calls 1305 depth 16 seconds 0.114 OK
+part w face T n 0 sg 1 pass 595 skip 105 calls 1399 depth 17 seconds 0.134 OK
+part w face R n 0 sg 1 pass 346 skip 6 calls 703 depth 11 seconds 0.055 OK
+part w face Z n 0 sg 1 pass 328 skip 0 calls 655 depth 10 seconds 0.046 OK
+part w face Q n 0 sg 1 pass 406 skip 0 calls 811 depth 14 seconds 0.063 OK
+part l face F n 1 sg 1 pass 16572 skip 12 calls 33167 depth 21 seconds 4.125 OK
+part l face R n 1 sg 1 pass 1192 skip 0 calls 2383 depth 15 seconds 0.296 OK
+part l face Z n 1 sg 1 pass 582 skip 0 calls 1163 depth 12 seconds 0.132 OK
+part m face F n 0 sg 1 pass 14851 skip 7 calls 29715 depth 25 seconds 3.318 OK
+part m face R n 0 sg 1 pass 1118 skip 0 calls 2235 depth 14 seconds 0.179 OK
+part m face Z n 0 sg 1 pass 1180 skip 0 calls 2359 depth 15 seconds 0.196 OK
+part m face F n 1 sg 1 pass 2017 skip 8 calls 4049 depth 22 seconds 0.446 OK
+part m face R n 1 sg 1 pass 464 skip 8 calls 943 depth 13 seconds 0.084 OK
+part m face Z n 1 sg 1 pass 462 skip 8 calls 939 depth 13 seconds 0.083 OK
+part m face F n 2 sg 1 pass 2783 skip 8 calls 5581 depth 22 seconds 0.600 OK
+part m face R n 2 sg 1 pass 490 skip 8 calls 995 depth 13 seconds 0.110 OK
+part m face Z n 2 sg 1 pass 499 skip 8 calls 1013 depth 13 seconds 0.125 OK
+part m face F n 3 sg 1 pass 1923 skip 12 calls 3869 depth 21 seconds 0.416 OK
+part m face R n 3 sg 1 pass 307 skip 24 calls 661 depth 12 seconds 0.056 OK
+part m face Z n 3 sg 1 pass 349 skip 24 calls 745 depth 12 seconds 0.065 OK
+part m face F n 4 sg 1 pass 1480 skip 33 calls 3025 depth 20 seconds 0.339 OK
+part m face R n 4 sg 1 pass 206 skip 8 calls 427 depth 11 seconds 0.037 OK
+part m face Z n 4 sg 1 pass 245 skip 8 calls 505 depth 11 seconds 0.045 OK
+part m face F n 5 sg 1 pass 1093 skip 28 calls 2241 depth 19 seconds 0.240 OK
+part m face R n 5 sg 1 pass 127 skip 0 calls 253 depth 9 seconds 0.022 OK
+part m face Z n 5 sg 1 pass 146 skip 0 calls 291 depth 10 seconds 0.026 OK
+part m face F n 6 sg 1 pass 706 skip 6 calls 1423 depth 18 seconds 0.153 OK
+part m face R n 6 sg 1 pass 68 skip 0 calls 135 depth 8 seconds 0.011 OK
+part m face Z n 6 sg 1 pass 71 skip 0 calls 141 depth 9 seconds 0.012 OK
+== complete 83
+== done

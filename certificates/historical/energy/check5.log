@@ -1,0 +1,37 @@
+j01 > 240417/100000: True (J0 lower bound 0.000340378 at x*, x*^2 = 5.78003339 > 5.78)
+coverage: point True, line True; 13 point intervals, 21 line boxes
+point alpha=0 [-0.0005, 0.0073125]: 1 sub-boxes, 0.1s
+point alpha=0 [0.0073125, 0.01903125]: 1 sub-boxes, 0.1s
+point alpha=0 [0.01903125, 0.036609375]: 1 sub-boxes, 0.1s
+point alpha=0 [0.036609375, 0.062976562]: 1 sub-boxes, 0.1s
+point alpha=0 [0.062976562, 0.10252734]: 2 sub-boxes, 0.3s
+point alpha=0 [0.10252734, 0.16185352]: 2 sub-boxes, 0.3s
+point alpha=0 [0.16185352, 0.25084277]: 4 sub-boxes, 0.7s
+point alpha=0 [0.25084277, 0.38432666]: 4 sub-boxes, 0.7s
+point alpha=0 [0.38432666, 0.48443958]: 4 sub-boxes, 0.7s
+point alpha=0 [0.48443958, 0.63460895]: 4 sub-boxes, 0.8s
+point alpha=0 [0.63460895, 0.74723598]: 4 sub-boxes, 0.7s
+point alpha=0 [0.74723598, 0.91617652]: 8 sub-boxes, 1.6s
+point alpha=0 [0.91617652, 0.92864198]: 1 sub-boxes, 0.1s
+line lam=-1/2000 [0, 0.015625]: 1 sub-boxes, 0.1s
+line lam=-1/2000 [0.015625, 0.0390625]: 1 sub-boxes, 0.1s
+line lam=-1/2000 [0.0390625, 0.07421875]: 1 sub-boxes, 0.1s
+line lam=-1/2000 [0.07421875, 0.12695312]: 1 sub-boxes, 0.1s
+line lam=-1/2000 [0.12695312, 0.20605469]: 1 sub-boxes, 0.1s
+line lam=-1/2000 [0.20605469, 0.32470703]: 1 sub-boxes, 0.1s
+line lam=-1/2000 [0.32470703, 0.50268555]: 1 sub-boxes, 0.1s
+line lam=-1/2000 [0.50268555, 0.76965332]: 2 sub-boxes, 0.3s
+line lam=-1/2000 [0.76965332, 1.170105]: 4 sub-boxes, 0.8s
+line lam=-1/2000 [1.170105, 1.7707825]: 6 sub-boxes, 1.4s
+line lam=-1/2000 [1.7707825, 2.6717987]: 12 sub-boxes, 3.2s
+line lam=-1/2000 [2.6717987, 3.3475609]: 11 sub-boxes, 2.8s
+line lam=-1/2000 [3.3475609, 3.8543825]: 8 sub-boxes, 2.1s
+line lam=-1/2000 [3.8543825, 4.614615]: 16 sub-boxes, 4.5s
+line lam=-1/2000 [4.614615, 5.1847893]: 16 sub-boxes, 4.5s
+line lam=-1/2000 [5.1847893, 5.6124201]: 16 sub-boxes, 4.5s
+line lam=-1/2000 [5.6124201, 6.2538662]: 32 sub-boxes, 9.5s
+line lam=-1/2000 [6.2538662, 6.7349508]: 32 sub-boxes, 9.4s
+line lam=-1/2000 [6.7349508, 7.0957642]: 32 sub-boxes, 10.0s
+line lam=-1/2000 [7.0957642, 7.6369844]: 56 sub-boxes, 18.1s
+line lam=-1/2000 [7.6369844, 8.13]: 64 sub-boxes, 20.7s
+{"mode": "cert", "n": 5, "Re": "81", "lam0": "-1/2000", "a0": "0", "a1": "813/100", "at": "0", "boxes": "n5.boxes", "coverage_point": true, "coverage_line": true, "accepted_subboxes": 351, "fails": [], "problems": [], "ok": true, "evals": 1336, "K_max_used": 58, "time_s": 98.9, "maxrss_MB": 26, "j01_bound": true}

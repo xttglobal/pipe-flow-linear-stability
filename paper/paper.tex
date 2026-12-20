@@ -1,0 +1,2323 @@
+\documentclass[11pt,reqno]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+
+\newtheorem{computation}[theorem]{Computation}
+
+\DeclareUrlCommand\code{\urlstyle{tt}\def\UrlFont{\upshape\ttfamily}\Urlmuskip=0mu\relax}
+
+\hypersetup{pdftitle={Linear stability of Hagen--Poiseuille flow at every Reynolds number},pdfauthor={Julius Chandler}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\grad}{\nabla}
+\newcommand{\lap}{\Delta}
+\newcommand{\tht}{\vartheta}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\title[Linear stability of Hagen--Poiseuille flow]{Linear stability of Hagen--Poiseuille flow\protect\\ at every Reynolds number}
+\author{Julius Chandler}
+\address{XTT, Dubai, United Arab Emirates}
+\email{contact@xtt.com}
+\urladdr{https://orcid.org/0009-0002-4023-0380}
+\thanks{The results, proofs and Lean formalisation in this paper were produced by AI systems in research directed by the author at XTT}
+\date{18 December 2026}
+\subjclass[2020]{Primary 76E05; Secondary 35Q30, 47D06, 65G30, 65L10, 68V20}
+\keywords{Hagen--Poiseuille flow, linear stability, spectral bound, interval arithmetic, analytic semigroups}
+\begin{document}
+\begin{abstract}
+Steady pressure-driven flow through a straight circular pipe with no slip at the wall is linearly stable at every Reynolds number. For each positive Reynolds number the real parts of the modal eigenvalues have a strictly negative supremum over all real axial wavenumbers and integer angular orders. Every finite-energy solenoidal disturbance with zero normal trace decays exponentially under the analytic semigroup, with constants depending on the Reynolds number. The same estimate holds for every axial period. To exclude neutral waves we bound an integral in the axisymmetric case and otherwise compare solutions from the axis and the wall, using a complex path when the product of the absolute axial wavenumber and Reynolds number is large. Lean checks the deduction of the stability and decay estimates from 22 analytic hypotheses based on textbook results and six mathematical consequences of seven computer-assisted tests.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Linear stability of Hagen--Poiseuille flow at every Reynolds number
+and all wavenumbers is a classical open problem. Sexl studied normal
+modes in a circular pipe in 1927.
+By 1969 stability was generally conjectured \cite[p.~209]{davey}.
+Computed spectra support it up to $R=10^7$ \cite{meseguer}.
+Analytic results cover the energy range \cite{joseph}, axisymmetric
+waves \cite{herron91,herron18,song} and, for each fixed axial period,
+sufficiently high Reynolds numbers \cite{chen}. These results leave the general
+conjecture open. We prove it. The puzzle is that experiments show
+turbulence near $R=2000$ \cite{avila} although no linear wave grows
+exponentially. This rules out a growing normal mode as the explanation
+and directs attention to transient amplification and nonlinear effects
+\cite{tref,schmid}.
+
+We use the radius and the centreline speed as units. The Reynolds
+number $R$ then agrees with that based on diameter and mean speed.
+Write $D=\{x_\perp\in\R^2:|x_\perp|<1\}$, $r=|x_\perp|$,
+$V=1-r^2$ and $\nu=1/R$. On $D\times\R$, or on
+$D\times(\R/b\Z)$ with $b>0$, consider
+\begin{equation}\label{fluid}
+ \partial_t u+V\partial_z u-2r u_r e_z+\grad p=\nu\lap u,\qquad
+ \grad\cdot u=0,\qquad u|_{r=1}=0 .
+\end{equation}
+There is no additional pressure forcing. In a periodic pipe the
+perturbation pressure is periodic and the axially constant velocity
+may have nonzero flux. Denote by $\HH$ the orthogonal
+complement in complex $L^2$ of the gradients of $H^1$ potentials.
+This is the space of solenoidal velocities with zero normal trace.
+With $P$ the orthogonal projection onto $\HH$, the solution means
+the mild solution $u(t)=\exp(t\LL_R)u(0)$, where
+\[
+ \LL_R u=P(\nu\lap u-V\partial_z u+2r u_r e_z),\qquad
+ \calD(\LL_R)=\HH\cap H^2\cap H^1_0 .
+\]
+The wall is the only boundary in these Sobolev conditions.
+
+A mode has cylindrical components and pressure proportional to
+$\exp(st+\ii\alpha z+\ii n\tht)$, $\alpha\in\R$, $n\in\Z$.
+Put $l=|\alpha|$. In Cartesian coordinates the two circular
+polarisations carry orders $n\pm1$.
+Write $G_\alpha p=(\grad_D p,\ii\alpha p)$ and
+$\lap_\alpha=\lap_D-\alpha^2$, acting on Cartesian components for
+vectors. The eigenvalue problem on $D$ is
+\begin{equation}\label{mode}
+ (s+\ii\alpha V)u-2r u_r e_z+G_\alpha p=\nu\lap_\alpha u,\qquad
+ \grad_D\cdot u_\perp+\ii\alpha u_z=0 .
+\end{equation}
+Here $0\ne u\in H^2\cap H^1_0$, $p\in H^1$, of angular type $n$.
+This convention includes regularity at the axis. Equivalently take the
+velocity operator $\LL_{R,\alpha,n}$ obtained by projecting onto the
+orthogonal complement $\HH_{\alpha,n}$ of $G_\alpha H^1$ in that type.
+Denote this projection by $P_{\alpha,n}$. Section~\ref{op} justifies
+the maximum in
+\[
+ m(R,\alpha,n)=\max\{\re s:s\text{ is an eigenvalue in \eqref{mode}}\},
+ \qquad M(R)=\sup_{\alpha\in\R,\,n\in\Z}m(R,\alpha,n).
+\]
+
+\begin{theorem}\label{main}
+For every $R>0$, $M(R)<0$. There is a finite $C(R)\ge1$ such that,
+for every $u(0)\in\HH$, the unique mild solution of \eqref{fluid} satisfies
+\[
+ \norm{u(t)}_2\le C(R)\exp\bigl(M(R)t/2\bigr)\norm{u(0)}_2\qquad(t\ge0).
+\]
+One constant works on the infinite pipe and for all periods $b>0$.
+\end{theorem}
+
+This linear estimate allows transient growth, since $C(R)$ can be
+large. It gives no criterion for nonlinear transition under finite-amplitude
+disturbances. We give no numerical prefactor or explicit
+decay rate. The rate cannot be uniform in $R$, as the axial heat
+mode below shows.
+
+\subsection*{Earlier results}
+The energy method tests the sign of the instantaneous rate of change
+of kinetic energy. Joseph and Carmi \cite{joseph} found a spiral
+disturbance giving a limiting value near $81.49$ in this test.
+We use the energy method only up to $81$. Spectral calculations
+indicate stability far beyond this range. Salwen, Cotton and Grosch
+\cite{salwen} obtained agreement between matrix and integration methods
+after correcting the calculation for the first angular order.
+Meseguer and Trefethen \cite{meseguer} computed linearised pipe flow
+up to $R=10^7$. {\AA}s\'en and Kreiss \cite{asen} bounded the pipe
+resolvent on parts of the unstable half-plane and the Fourier-transformed
+resolvent for selected wavenumbers and Reynolds numbers.
+For zero axial frequency see also the
+modal and nonmodal analysis of Mach\'a\v cek \cite{mach}.
+
+Chen and Song \cite{song} cite both Herron papers
+\cite{herron91,herron18} for axisymmetric stability. The later
+abstract states the claim for every Reynolds number and axial
+wavenumber. We give a self-contained proof for these disturbances.
+Lam \cite{lam} claims stability for all modes. After (3.12) he infers
+independence of boundary columns and rows from independence of
+solutions. Restriction to the wall can have a kernel.
+
+Chen, Wei and Zhang \cite[Theorem 1.1]{chen} consider the same no-slip
+profile $1-r^2$ in a pipe of period $L_z$. For $0<\nu(L_z+1)\le c_0$
+they obtain a spectral bound $-c\nu$, with $c>0$ independent of $\nu$
+and $c_0>0$ independent of $\nu,L_z$. For nonzero axial modes they
+obtain $m_1\le-c\sqrt{\nu/L_z}$. The hypothesis leaves out arbitrarily
+long waves at fixed viscosity. We use their radial unknowns. For each
+fixed viscosity we allow every real axial frequency, including zero,
+and every integer angular order.
+
+For plane Poiseuille flow, Watanabe, Plum and Nakao \cite{watanabe09}
+certified instability. Watanabe, Nagatou, Plum and Nakao
+\cite{watanabe11} certified stability at $R=2500$, $a=1.019$ in their
+notation. Walters and Bassom \cite{walters} enclosed the critical
+Reynolds number and certified spectral stability below it for the
+linear normal-mode problem. In the pipe the non-axisymmetric equations
+remain coupled and the range to be checked is unbounded.
+
+\subsection*{Method}
+At fixed nonzero axial frequency and fixed angular order increase $R$
+from a sufficiently small positive value. A first loss of stability
+would give a wave travelling at real speed with unchanged
+amplitude. For axisymmetric waves a wall condition would then make a
+weighted integral vanish. The part near the wall is too large for
+this to happen. For the other waves the relevant parameter is the
+product of the absolute axial wavenumber and the Reynolds number.
+On a bounded range of this product we can continue solutions from
+both ends and compare them directly.
+
+For large products direct continuation becomes ill-conditioned. We
+move the path into the complex plane and stop the two continuations
+short of one another. Along the intervening path a quadratic form
+increases on every nonzero solution. It starts positive on solutions
+coming from the axis and ends negative on solutions coming from the
+wall.
+
+The proof is computer-assisted. We use exact rational inequalities and
+interval enclosures, assuming IEEE binary64 arithmetic with rounding
+to nearest, gradual underflow, no fast-math transformations and no
+contraction of operations. The checks reject non-finite operands
+before taking extrema, comparing bounds or excluding boxes. The energy and tiling checks also use
+outward-rounded \code{mpmath.iv} arithmetic at 128 bits and 30
+decimal places respectively. Section~\ref{arithmetic} gives the error
+allowances. The programs, inputs and verification records accompany
+the paper. Program and log paths are relative to \code{certificates/notes/}
+unless specified. For all seven tests the records are the full runs
+with these checks, listed in \code{REPLAY.md}. Samples and historical
+logs play no part. The reductions to finite domains, series and graph error
+bounds, coefficient substitutions and matching at the join are analytic
+parts of the proof.
+
+We use bounded-domain Stokes regularity, a right inverse of divergence,
+scalar elliptic regularity and trace lifting, the spectral and min--max
+theorems, Fredholm theory, Riesz projections and the perturbation and
+growth-bound theorems for analytic semigroups.
+Sections~\ref{reduction}--\ref{decay} prove Theorem~\ref{main} using
+seven finite tests. Sections~\ref{energyproof}--\ref{wall} give the
+remaining verification details. Section~\ref{formal} describes the
+Lean proof of Theorem~\ref{main} from 22 analytic hypotheses based on textbook
+results and six mathematical consequences of the seven tests.
+
+\section{From a growing disturbance to a neutral wave}\label{reduction}
+\subsection{The modal operators}
+\label{op}
+We may take $n\ge0$ and $\alpha=l$. Reflection in a
+meridional plane changes $n$ to $-n$ and reverses $u_\tht$.
+Complex conjugation reverses both frequencies and conjugates $s$.
+Inner products are linear in the first variable. We suppress the angular
+factor $2\pi$, using $r\dd r$ for radial norms. Put $L=l^2$, and let
+$j_n$ be the first positive zero of the Bessel function $J_n$.
+
+The range of $G_l$ is closed by Poincar\'e modulo constants
+for $l=0$ and by the term $l\norm p$ otherwise. For fixed angular
+type use the map
+\begin{align}\label{block}
+ (u,p)\longmapsto\big(& (s+\ii lV-\nu\lap_l)u-2r u_r e_z+G_l p,
+             \grad_D\cdot u_\perp+\ii l u_z\big)
+\end{align}
+from $(H^2\cap H^1_0)^3\times H^1$ to $(L^2)^3\times H^1$ on $D$.
+Both spaces are fixed as $l$ varies. The principal map with first
+component $-\nu\lap_D u+(\grad_D p,0)$ and second component
+$\grad_D\cdot u_\perp$ is Fredholm of index zero. We detail the
+regularity input here since we use it again on smooth subdomains of
+the pipe.
+
+On a smooth bounded domain in two or three dimensions, the Dirichlet
+Stokes problem with zero velocity trace, forcing in $L^2$ and
+divergence $g\in H^1$ of integral zero has a unique solution in
+$H^2\times(H^1/\C)$ bounded by the data. For $g=0$ use
+\cite[Theorem 5.2(1), (5.14), p.~54]{girault} with exponent two.
+For general $g$ solve $\lap\phi=g$, $\partial_n\phi=0$ with mean
+zero. Neumann regularity bounds $\phi$ in $H^3$ by $\norm g_{H^1}$.
+In three dimensions lift the traces
+$\Psi=0$, $\partial_n\Psi=-n\times\grad\phi$ to $H^3$ by the Sobolev
+trace theorem, with $n$ here the outward normal. Then
+$\operatorname{curl}\Psi=n\times\partial_n\Psi=\grad\phi$ at the
+boundary. Thus $v=\grad\phi-\operatorname{curl}\Psi$ has zero trace,
+divergence $g$ and the required $H^2$ bound. In two dimensions replace
+the curl by $J\grad\Psi$ with $J$ rotation by $\pi/2$ and lift
+$\Psi=0$, $\partial_n\Psi=\grad\phi\cdot Jn$. Subtract $v$ and use
+the solenoidal result.
+
+Apply this inverse on the disc and the scalar Dirichlet inverse on
+the axial component. Both commute with rotations. For the principal
+map the constant pressure kernel and the mean divergence cokernel
+occur exactly at $n=0$, even for $l>0$. The lower order terms of
+\eqref{block}, including $\ii l u_z$ into $H^1$, are compact by
+Rellich's theorem, preserving the index. In the full block a
+pressure-only kernel is impossible unless $(l,n)=(0,0)$.
+For $(l,n)\ne(0,0)$ the map is therefore invertible off the spectrum,
+with inverse continuous
+in $(s,l,\nu)$ in operator norm. Its velocity component on data $(f,0)$
+gives the modal resolvent for $f\in\HH_{l,n}$. Eigenfields are smooth
+in the interior by elliptic bootstrapping with divergence $-\ii l u_z$
+in the transverse problem (or first use $\lap_l p=4\ii l r u_r$).
+Away from the axis the divergence equation gives $u_r'$ and its
+derivative gives $u_r''$ in terms of first derivatives. Radial
+momentum then gives $p'$, and the other two equations give
+$u_\tht'',u_z''$. This regular system gives smoothness up to the wall.
+
+For $(l,n)=(0,0)$, incompressibility and integrability give $u_r=0$.
+The azimuthal and axial components diffuse independently, with top
+eigenvalue $-\nu j_0^2$ from the axial component. At $l=0$, $n>0$,
+the transverse Stokes equation is independent of $u_z$ and strictly
+dissipative. If the transverse velocity vanishes, the axial equation
+is the heat equation. Thus every zero-frequency mode is stable.
+
+Write $A_{l,n}$ for the projected $\lap_l$ with the stated velocity
+domain. It is negative self-adjoint with compact resolvent. Indeed,
+the same block argument with the flow terms deleted (the heat blocks at
+$(0,0)$) gives a surjective
+positive shift of the symmetric operator, with inverse bounded into
+$H^2$ and hence compact. The inverse is symmetric and injective, so has
+dense range. The other terms are bounded on each fixed mode.
+In particular the full modal operator has compact resolvent.
+
+Every mode has eigenvalues. The space is infinite
+dimensional, as is seen by taking planar curls of smooth scalar functions
+supported in disjoint annuli. By min--max, the number of eigenvalues of
+$-A_{l,n}$ below $T$ is at most $O_n(1+\sqrt T)$. Dropping the divergence
+constraint gives the three scalar Dirichlet problems of orders
+$|n-1|,n,n+1$ for $u_r-\ii u_\tht,u_z,u_r+\ii u_\tht$, respectively.
+An order $m$ contributes $m^2\int_0^1 |f|^2\dd r/r$ only for $m>0$.
+The radial eigenvalues are
+squares of Bessel zeros shifted by $L$. The zeros above one are separated
+by a fixed positive distance, by the equation for $\sqrt x J_m(x)$
+and the interval Poincar\'e inequality (the potential
+$1-(m^2-1/4)/x^2$ is at most $5/4$ there).
+Bounded gaps beyond any threshold would force at least linear counting growth.
+Hence $\nu A_{l,n}$ has a gap wider than twice the norm of the
+bounded perturbation. Put the left side of a rectangle at its midpoint
+and the other three sides far to the right, above and below, enclosing
+at least one eigenvalue. On the boundary the distance to the spectrum
+exceeds the perturbation norm, so a Neumann series gives invertibility
+throughout the straight homotopy. The Riesz projection retains positive
+rank. Finally, for an eigenvalue,
+\begin{equation}\label{nr}
+ \re s\le1-\nu\big[L+\max(j_0^2,(n-1)^2)\big],\qquad
+ |\im s|\le l+1 .
+\end{equation}
+Indeed the production term is bounded in modulus by $\norm u^2$
+since $2r|u_r u_z|\le |u|^2$. For $n\ge1$ the angular estimate follows
+from the same three scalar components, and $j_0^2>1$ suffices for
+$n=0$. These bounds on the numerical range and compact resolvent
+justify the maximum defining $m$.
+
+\subsection{An energy margin for nonzero angular orders}
+For $n\ge1$ the symmetric part of the generator at $R=81$ is represented by
+\[
+ E_l u=P_{l,n}\big(\lap_l u/81+r(u_z e_r+u_r e_z)\big).
+\]
+
+Put $\lambda_0=-1/2000$, $\Lambda=1-5.78/81$ and, in increasing
+order of $n=1,\ldots,10$, take
+\[
+ a_n=8.74,\ 8.74,\ 8.74,\ 8.56,\ 8.13,\ 7.56,\ 6.79,\ 5.75,\ 4.25,\ 1 .
+\]
+\begin{computation}\label{energy}
+For $1\le n\le10$, $E_0$ has no eigenvalue in
+$[\lambda_0,\Lambda]$ and $\lambda_0$ is not an eigenvalue of $E_l$
+for $0\le l\le a_n$.
+\end{computation}
+The test encloses a three by three wall determinant, first along the
+spectral interval and then along the frequency interval.
+Section~\ref{energyproof} derives its series and the interval test.
+The independent checker and all ten covers are in \code{certificates/energy/}
+at the repository root.
+
+Here and below $j_0^2>5.78$. For example at $x=240417/100000$
+the sum $\sum_{k=0}^{13}(-x^2/4)^k/(k!)^2$ is greater than
+zero and bounds $J_0(x)$ below. On $(0,x]$, $J_1$ is positive
+by its first two terms, so $J_0$ has not yet vanished.
+The upper numerical bound \eqref{nr} for $E_l$ is less than $\Lambda$.
+The number of eigenvalues above $\lambda_0$ is constant on each
+certified interval. Indeed use the rectangle
+$[\lambda_0,\Lambda+1]+\ii[-1,1]$ and the continuous inverses
+\eqref{block} with the symmetric production in place of the flow terms.
+On ambient data $(f,0)$ the velocity part is the resolvent preceded
+by $P_{l,n}$, since gradients are absorbed into the pressure.
+Integration gives norm-continuous projections on the ambient space,
+zero on gradients and equal to the spectral projections on the
+solenoidal space. Their rank is therefore constant, initially zero.
+For $n\ge11$, or $1\le n\le10$ and $l\ge a_n$,
+$L+\max(5.78,(n-1)^2)>81$ (the minimum at the ten cutoffs is
+$82$ at $n=10$). It follows by decreasing $R$
+in the quadratic form that all these modes are strictly stable for
+$R\le81$.
+
+\subsection{First crossing}
+Suppose now that at fixed $n,l$ with $l>0$ some $R$ admits an
+eigenvalue with nonnegative real part. Take the infimum of such $R$.
+By \eqref{nr} any such pair satisfies
+\[
+ R\ge L+\max(j_0^2,(n-1)^2),\quad 0\le\re s\le1,\quad |\im s|\le l+1 .
+\]
+Take a bounded sequence of such $R$ tending to the infimum and pass
+to a limit in $s$. Openness of invertibility in \eqref{block} makes
+the limit spectral. If $\re s>0$ there, take a small circle in the
+open right half-plane isolating it. The block inverses converge
+uniformly on the circle as $R$ tends to the infimum from below. Their
+velocity integrals on the fixed solenoidal space give Riesz projections
+converging in norm, hence of the same positive rank, a contradiction.
+Thus the limiting eigenvalue is neutral. At this value of $R$ we have
+\begin{equation}\label{cross}
+ \kappa=lR,\qquad s=-\ii lc,\quad c\in\R,\qquad
+ l^3\le\kappa,\quad
+ l\big[L+\max(5.78,(n-1)^2)\big]\le\kappa .
+\end{equation}
+For $n\ge1$ we also have $\kappa>81l$.
+The function $W=r u_r$ cannot vanish identically, since otherwise
+the energy production is zero.
+
+\subsection{Radial equations}
+Define $U=x_\perp\cdot(\lap_l u)_\perp$ and
+\[
+ N=n^2+Lr^2,\quad \gamma=n^2/N,\quad
+ D_r=\partial_r^2+r^{-1}\partial_r-N/r^2,\quad
+ a=2rL/N,\quad b_0=4Ln^2/N^2 .
+\]
+Put $D_1=D_r-a\partial_r$, $W_1=D_1W$, $Y=U-W_1$.
+Primes here denote $d/dr$. Divergence, radial momentum and the product rule give
+\[
+ D_r p=4\ii l W,\quad (s+\ii lV)W+rp'=\nu U,\quad
+ D_rW=U-2\ii l u_z .
+\]
+Hence $Y=2\ii l u_z+aW'$. At $r=1$ we have $W=W'=Y=0$, using
+$W'=-\ii n u_\tht-\ii lr u_z$. At the axis smooth angular scalars
+have Taylor powers $r^{n+2j}$ by rotation of homogeneous polynomials.
+For $W,U$ the constant term also vanishes when $n=0$.
+The apparent term of order $r^{n-2}$ in $D_1W$ cancels for $n\ge1$.
+For $n=0$, the radial vector Laplacian gives
+$U=(D_r-2r^{-1}\partial_r)W=W_1$.
+
+The two equations we need are
+\begin{align}
+ \ii\kappa(V-c)Y&=D_rY+aY'-b_0 W_1+4\ii\kappa\gamma W,\label{F1}\\
+ \ii\kappa(V-c)W_1&=D_1(W_1+Y)-4\ii\kappa\gamma W .\label{F2}
+\end{align}
+Indeed $D_1(rp')=4\ii lrW'+8\ii l\gamma W$ and
+$D_1(VW)=VW_1-4rW'-4\gamma W$, giving \eqref{F2}.
+Applying $\lap_l$ before radial contraction instead cancels
+$-4\ii lrW'$ against $r(D_r p)'$. The viscous term after division
+by $\nu$ is $2D_r U-D_r^2W$, by the product rule on $\lap_l u$.
+Subtract \eqref{F2} and use
+$D_r^2=(D_r+a\partial_r+b_0)D_1$, obtained by differentiation
+using $(ra)'=rb_0$. This gives \eqref{F1}. Only the implication from
+a velocity eigenfunction to this system will be used.
+
+\section{Axisymmetric waves}\label{axis}
+Suppose $n=0$. Then $\gamma=Y=0$. Passing to $x=r^2$ and writing
+$\psi=W/r$, $\Omega_{\rm ax}=W_1/r$, define
+$\mathcal B f=4(xf')'-(1/x+L)f$, with primes now in $x$.
+Equation \eqref{F2} and the definition of $W_1$ give
+\[
+ \BB\Omega_{\rm ax}=\ii\kappa(1-x-c)\Omega_{\rm ax},\qquad \BB\psi=\Omega_{\rm ax} .
+\]
+Let $\BB J=0$ with $J\sim\sqrt x$ at zero. The regular solutions of
+these homogeneous scalar equations are multiples of $\sqrt x$ times
+a convergent power series with constant term one. Indeed substitution
+gives divisor $4j(j+1)$ at order $j\ge1$ with an affine potential
+coupling only the preceding two terms, and a second solution by
+reduction of order grows as $x^{-1/2}$. Thus $\Omega_{\rm ax}$ has nonzero
+leading coefficient, since $\Omega_{\rm ax}=0$ and the two wall data for $\psi$
+would give $W=0$. Integrating by parts gives the necessary condition
+\begin{equation}\label{vanish}
+ \int_0^1\Omega_{\rm ax} J\dd x=4[x(\psi'J-\psi J')]_0^1=0 .
+\end{equation}
+We show that the last part of this integral dominates all the rest.
+
+\subsection{Growth away from a zero of the potential}
+Put $F=|\Omega_{\rm ax}|^2$, $G=x\im(\Omega_{\rm ax}'\overline{\Omega_{\rm ax}})$. Then
+\[
+ (xF')'=2x|\Omega_{\rm ax}'|^2+(1/x+L)F/2,\qquad
+ G'=\kappa(1-x-c)F/4 .
+\]
+Hence $F$ increases strictly, and $J$ is positive and increasing by
+the same argument. On an interval $[a,b]$ of length $d$ where
+$|1-x-c|\ge Q>0$, the derivative $G'$ has constant sign and modulus
+at least $m_0=\kappa Q F(a)/4$. On any subinterval of length $h$,
+$\int G^2\ge h^3m_0^2/12$, by integrating
+$(G(s)-G(t))^2\ge m_0^2(s-t)^2$ twice and dividing by $2h$.
+On the first half ($h=d/2$) of $[a,b]$ use $(xF')'\ge2G^2/F(b)$.
+Throughout the second half $F'$ exceeds the integral of this lower
+bound over the first half, since $x\le1$. Consequently
+\[
+ F(b)^2\ge \kappa^2 Q^2 d^4 F(a)^2/1536 .
+\]
+As $13^4>16\cdot1536$, travelling backwards a distance
+$D_Q=13/\sqrt{\kappa Q}$ at least halves the modulus of $\Omega_{\rm ax}$.
+Subdivide backwards from $b$ into such lengths and one remainder.
+Summing the geometric series gives
+\begin{equation}\label{halving}
+ \int_a^b|\Omega_{\rm ax}|\dd x\le2D_Q|\Omega_{\rm ax}(b)|,\qquad
+ |\Omega_{\rm ax}(a)|\le2^{-\lfloor d/D_Q\rfloor}|\Omega_{\rm ax}(b)|.
+\end{equation}
+
+Choose $y$ as large as possible subject to
+$y\le5/8$, $\lambda=y\sqrt{\kappa(y+|c|)}\le56$.
+Set $e=1-y$. We claim
+\begin{equation}\label{inside}
+ \left|\int_0^e\Omega_{\rm ax} J\dd x\right|\le B_* y|\Omega_{\rm ax}(e)|J(e),
+ \qquad B_*=\begin{cases}3/5&y=5/8,\\6&y<5/8.\end{cases}
+\end{equation}
+For the first case use monotonicity. In the second write $b=|c|/y$.
+For $0\le x_0\le e$, on $[0,x_0]$ discard a central interval $|1-x-c|<y$ of length at
+most $2y$, bounding its integrand by the final modulus. On the other
+two parts use \eqref{halving} with $Q=y$. This gives
+\[
+ \int_0^{x_0}|\Omega_{\rm ax}|\dd x\le
+ y\big(2+(52/56)\sqrt{1+b}\big)|\Omega_{\rm ax}(x_0)|.
+\]
+Taking $x_0=e$ suffices for $b\le4$. Otherwise use $Q=|c|/2$
+on $[x_0,e]$, $x_0=\max(0,1-|c|/2)$. Here
+$D_Q/y=(13/56)\sqrt{2(1+b)/b}<1/2$. This part costs at most
+$y|\Omega_{\rm ax}(e)|$. If $x_0>0$ the length is at least $yb/4$, reducing
+the preceding bound by a factor at most $2^{1-b/2}$. The product of
+this factor and $2+\sqrt{1+b}$ decreases from less than three at
+$b=4$. This proves \eqref{inside}.
+
+\subsection{The last interval}
+Use $s_1=(x-e)/y$, a dot for its derivative, $w=y/(y+|c|)$,
+$b_1=ly$ and $\epsilon=\operatorname{sgn}c$ (either sign at zero).
+Write $\widetilde F(s_1)=F(e+ys_1)$ for $F=\Omega_{\rm ax},J$.
+Then $b_1^3\le\kappa y^3\le56^2<15^3$ and
+\[
+ (x\dot{\widetilde\Omega}_{\rm ax})^{\displaystyle\cdot}
+  =\tfrac14\big(y^2/x+b_1^2+\ii\lambda^2
+       [w(1-s_1)-\epsilon(1-w)]\big)\widetilde\Omega_{\rm ax} .
+\]
+The $\widetilde J$ equation omits the imaginary term. Let $A,B$ be the two
+solutions for $\widetilde\Omega_{\rm ax}$ with initial pairs $(f,x\dot f)$ equal to
+$(1,0),(0,1)$, and $C,D$ the corresponding pair for $\widetilde J$. Define
+\[
+ \begin{pmatrix}a&f\\g&h\end{pmatrix}
+ =\int_0^1\binom A B\begin{pmatrix} C&D\end{pmatrix}\dd s_1 .
+\]
+
+\begin{computation}\label{zero}
+For both signs, $0\le w\le1$, $0\le b_1\le15$, and either
+$0\le y\le5/8$, $\lambda=56$, $B_*=6$, or
+$y=5/8$, $0\le\lambda\le56$, $B_*=3/5$, one has
+\[
+ \re(a\bar g)>B_*|g|,\quad
+ \re(a\bar h+f\bar g)>B_*|h|,\quad \re(f\bar h)>0 .
+\]
+\end{computation}
+The four bisection trees in \code{n0-real/real.log} have
+$176\,982$ leaves. The replay in \code{replay/axisymmetric.cpp}
+forces the $\widetilde\Omega_{\rm ax}$ equation by a homogeneous
+$\widetilde J$ column and uses the bilinear concomitant without
+conjugation (Section~\ref{integrals}). It checks both children at
+each split. All leaves pass in \code{replay/zero.log}.
+
+Divide the last integral in $x$ by $y\Omega_{\rm ax}(e)J(e)$. The result is
+$a+fd+p(g+hd)$ with
+\[
+ p=e\dot{\widetilde\Omega}_{\rm ax}(0)/\widetilde\Omega_{\rm ax}(0),
+ \qquad d=e\dot{\widetilde J}(0)/\widetilde J(0).
+\]
+Here $\re p\ge0$ and $d$ is real and nonnegative. Multiply by
+$\overline{g+hd}$ and take real parts. The $p$ term contributes
+$|g+hd|^2\re p\ge0$. The other terms exceed $B_*(|g|+d|h|)$ by
+Computation~\ref{zero}. This also rules out $g+hd=0$, so division
+gives modulus greater than $B_*$, contradicting \eqref{inside}
+and \eqref{vanish}.
+
+\section{Bounds for the remaining waves}\label{bounds}
+From here on $n\ge1$. Use subscript $m$ for measure $r\dd r/N$
+and normalise by
+\[
+ E(W)=\int_0^1\left(\frac{r|W'|^2}{N}+\frac{|W|^2}r\right)\dd r=1 .
+\]
+Write $w_1=\norm{W_1}_m$, $u_1=\norm Y$,
+$A=4\kappa+4Lw_1/n$, $d=\operatorname{dist}(c,[0,1])$.
+The estimates used in both remaining ranges are
+\begin{align}
+ w_1&\ge n,\qquad nw_1^2\le\kappa+u_1w_1,\qquad
+ (j_n^2+L)u_1\le A,\label{bounds1}\\
+ -2/n^2-u_1w_1/(n\kappa)&\le c\le
+ 1+\ind{n=1}/16+u_1w_1/(n\kappa),\label{bounds2}\\
+ \kappa d u_1&\le A+(l/n)\sqrt{Au_1}\qquad(d>0).\label{bounds3}
+\end{align}
+To see this, $rD_1f/N=(rf'/N)'-f/r$ gives
+$1=-\ip{W_1}W_m\le w_1\norm W_m\le w_1/n$.
+Pair \eqref{F2} with $W$ in the weighted measure. Two integrations
+by parts on the right have zero boundary terms. Put
+$X=-2\int_0^1r^2W'\overline W\dd r/N$.
+Then $w_1^2=\kappa\im X-\re\ip Y{W_1}_m$.
+By Cauchy--Schwarz and $r^3/N\le1/(n^2r)$,
+\[
+ n|X|\le2\norm{\sqrt{r/N}\,W'}_{L^2(\dd r)}
+ \norm{W/\sqrt r}_{L^2(\dd r)}\le E(W)=1 .
+\]
+Using $\re X=2\int_0^1 n^2r|W|^2\dd r/N^2$ in the imaginary
+part yields
+\begin{equation}\label{speed}
+ c=\int_0^1\left[V\frac{r|W'|^2}N+
+ \left(V-\frac{2n^2r^2}{N^2}\right)\frac{|W|^2}r\right]\dd r
+       +\frac{\im\ip Y{W_1}_m}{\kappa}.
+\end{equation}
+Both multipliers lie in $[-2/n^2,1]$. The extra $1/16$ in
+\eqref{bounds2} permits the same endpoints as in the box cover.
+
+For \eqref{F1} paired with $Y$, the real part of the drift is
+$-\ip{b_0Y}Y/2\le0$. Since $b_0\sqrt N\le4L/n$ and
+$\norm{\gamma W}\le1$,
+\[
+ (j_n^2+L)u_1^2\le
+ \int_0^1(r|Y'|^2+N|Y|^2/r)\dd r\le Au_1.
+\]
+The imaginary part outside $[0,1]$ gives \eqref{bounds3} by
+$a\le l/n$ and the same estimate on the forcing. When $u_1=0$
+the conclusion holds directly.
+
+For $\kappa\le.011$, $L\le\kappa^{2/3}<.05$ and $j_n^2\ge n^2$
+give $u_1/w_1\le4\kappa+4L$. Hence
+$n\le\kappa/w_1^2+u_1/w_1<1$, a contradiction.
+If $n\ge34$ and $\kappa\le n^3/4$,
+$u_1\le n+4w_1/n$. Division by $nw_1^2$ in \eqref{bounds1}
+would give $1\le1/4+1/n+4/n^2$. This excludes every $n\ge35$
+for $\kappa\le10000$. For $\kappa\ge10000$ we have $n^3<4\kappa$,
+also immediate for $n\le33$, whence by $l^3\le\kappa$
+\begin{equation}\label{large}
+ k=\sqrt{n^2+L}<1.89\kappa^{1/3},\qquad |c|\le3 .
+\end{equation}
+Indeed if $|c|>3$ then $d>2$. Young's inequality in \eqref{bounds3}
+gives $u_1\le(2+L/(n^2\kappa d))A/(\kappa d)\le1.1 A/\kappa$.
+Thus $u_1\le4.4+.205w_1$ and \eqref{bounds1} yields
+$w_1\le1.2\sqrt\kappa$ by substitution in the quadratic inequality.
+Then $u_1w_1/\kappa\le.0528+.2952=.348$, contradicting \eqref{bounds2}.
+
+\section{Two spaces of boundary data}\label{planes}
+In $x=r^2$ use the Euler derivative $\theta=2x\partial_x$, $\Omega=W_1$,
+$\alpha_0=2Lx/N$, $\beta=2\alpha_0\gamma$, and
+\[
+ m_c=\ii\kappa x(1-c-x),\qquad \MM=N+m_c,\qquad b_c=4\ii\kappa x\gamma .
+\]
+The subscript on $m_c$ distinguishes this coefficient from the
+spectral maximum. Equations \eqref{F1}--\eqref{F2} become
+\begin{align}
+ \theta^2Y&=\MM Y-\alpha_0\theta Y+\beta\Omega-b_cW,\notag\\
+ \theta^2\Omega&=(\MM-\beta)\Omega-m_cY+2\alpha_0\theta Y+
+                  \alpha_0\theta\Omega+2b_cW,\label{six}\\
+ \theta^2W&=NW+\alpha_0\theta W+x\Omega .\notag
+\end{align}
+The wall data $Y=W=\theta W=0$ form a three-dimensional subspace
+of the six-dimensional state space. At the axis the regular solutions
+likewise form a three-dimensional space. We call these spaces, and
+their images under continuation, the wall and regular planes.
+
+For the state $q=(Y,\Omega,W,\theta Y,\theta\Omega,\theta W)^{\mathsf T}$
+the system $\theta q=(A_0+O(x))q$ has leading matrix
+\[
+ A_0=\begin{pmatrix}0&I\\ n^2 I&0\end{pmatrix}.
+\]
+After extracting $x^{n/2}$ the initial columns are
+$\binom I{nI}$ and the divisors $(n+2j)I-A_0$ are invertible for
+$j\ge1$. Section~\ref{series} gives convergence.
+The six entries of this state for a mode in \eqref{mode}, divided by
+$x^{n/2}$, have limits by the Taylor orders in Section~\ref{reduction}.
+The lower limiting triple is $n$ times the upper one. Subtract the
+series with these data. The projections $q_+,q_-$ of the divided
+difference on the two eigenspaces satisfy
+\[
+ q_+'=B_1(x)(q_+,q_-),\qquad q_-'+nq_-/x=B_2(x)(q_+,q_-)
+\]
+with bounded matrices $B_i$. Integrate the first equation from zero
+and the second with kernel $(s/x)^n$. On $[0,\delta]$ the supremum
+norm of the pair is bounded by a constant times $\delta$ times itself,
+so the difference vanishes. Thus every candidate belongs to the
+regular plane. The poles at zero and (for $L>0$) at $-n^2/L$
+lie outside the simply connected open right half-plane in $x$.
+Uniqueness of analytic continuation lets us compare the same two
+planes anywhere in it.
+
+\subsection{A system with simple poles}
+For a positive scale $r_*$ constant along a trajectory use the state
+\begin{equation}\label{state}
+ (Y,\Omega,Z_0,D_0,T_0,F_0)=
+ (Y,\Omega,r_*W,\theta Y-\alpha_0\Omega,\theta\Omega+\alpha_0\Omega,
+     r_*\theta W).
+\end{equation}
+Since $\theta\alpha_0=\beta$, the double pole cancels. With
+$H_{\rm aux}=\alpha_0(D_0+T_0)+b_c Z_0/r_*$ we obtain
+\begin{align}
+ \theta Y&=D_0+\alpha_0\Omega,&
+ \theta\Omega&=T_0-\alpha_0\Omega,& \theta Z_0&=F_0,\notag\\
+ \theta D_0&=\MM Y-H_{\rm aux},&
+ \theta T_0&=\MM\Omega-m_cY+2H_{\rm aux},&
+ \theta F_0&=NZ_0+x r_*\Omega+\alpha_0 F_0 .\label{simple}
+\end{align}
+After division by $2x$ the matrix has only simple poles at $0$ and
+at $N=0$, and an affine polynomial part. This is the system used for
+all the finite transfers below.
+
+\section{The bounded range of the product}\label{compact}
+Let $\kappa_b$ be the nearest binary64 number to $.01$.
+The exclusion up to $.011$ overlaps $[\kappa_b,10000]$ and both
+arguments apply at $10000$. Since $34^3<40000<35^3$, the order
+bound of Section~\ref{bounds} retains $34$ at the upper end. The
+cover includes the redundant order $35$. Denote by $\mathcal T_n$ the closed boxes in
+$(\kappa,L,c)$ of order $n$ in \code{wall-scalar/check/tiles.txt.gz}.
+Coordinates mean the exact binary64 endpoints obtained on input.
+
+\begin{computation}\label{tiling}
+Every triple satisfying \eqref{cross}, $\kappa>81l$ and
+\eqref{bounds1}--\eqref{bounds3} for a normalised candidate in this
+range belongs to the union of the $\mathcal T_n$ at its order.
+There are $37\,554$ boxes in total.
+\end{computation}
+\begin{proof}[Verification]
+The checker \code{wall-scalar/tiling.py} starts from the rectangle
+$[\kappa_b,10000]\times[0,\max(L_m,L_t)]$, where $L_m$ is the
+largest tile endpoint in $L$ at this order and $L_t$ is computed as
+$1.0001(10000/81)^2+1$. Throughout the file $L_m<612$ and
+$L_t>15244$, safely above $(10000/81)^2$.
+It splits closed cells with one shared endpoint. For a cell
+$[\kappa_0,\kappa_1]\times[L_0,L_1]$, the first test is whether
+either lower bound on $\kappa$ from \eqref{cross} and $\kappa>81l$
+already exceeds $\kappa_1$ at $L_0$.
+
+For a second test take $\mu=n^2 j_n^2/(n^2+L_1)$.
+Radial Dirichlet comparison gives
+$1\ge j_n^2\norm W^2/(n^2+L_1)\ge\mu\norm W_m^2$.
+Thus $w_1\ge\sqrt\mu$ and a candidate requires
+\[
+ 1-\frac{\kappa_1}{n\mu}\le\frac{u_1}{nw_1}\le
+ \frac{4(\kappa_1/\sqrt\mu+L_1/n)}{n(j_n^2+L_0)} .
+\]
+A strict reverse inequality excludes the cell.
+
+Otherwise use only boxes whose first two intervals contain the entire
+cell. Merge touching or overlapping speed intervals and take a connected
+component containing $[0,1]$. Test both ends of this same component. At each end let $d$ be its distance
+from $[0,1]$ and $b$ the corresponding allowance $2/n^2$ or
+$\ind{n=1}/16$. Require $d>b$ and set
+\[
+ w^2=\kappa_1/n+\kappa_0(d-b),\qquad
+ u=n\kappa_0(d-b)/w,\qquad A_0'=4\kappa_1+4L_1w/n .
+\]
+At or beyond that endpoint $u_1w_1\ge uw$. If $w_1\le w$ this
+implies $u_1\ge u$ and $w_1/u_1\le w/u$. If $w_1>w$, then
+$u_1/w_1\ge n-\kappa_1/w_1^2>u/w$, giving the same conclusions.
+In particular $A/u_1\le A_0'/u$. By \eqref{bounds1} and
+\eqref{bounds3} it suffices at each end to verify one of
+\[
+ (j_n^2+L_0)u>A_0',\qquad
+ \kappa_0 d u>A_0'+\sqrt{L_1 A_0' u}/n .
+\]
+
+Interval operations at 30 decimal places enclose the comparisons. A proposed lower bound
+for $j_n$ is verified by testing positive signs of $J_n$ at equally
+spaced nodes up to it, with spacing at most three from zero.
+After removal of the leading factor the series has successive ratios
+$-x^2/(4j(n+j))$. The checker stops on a negative term in the decreasing
+range and uses exact rational sums. Consecutive zeros of
+$\sqrt x J_n(x)$, including the initial zero, are more than $\pi$
+apart by its differential equation and interval Poincar\'e, since
+$n\ge1$ and the boundary term at zero vanishes. Positive zeros are
+simple. The signs therefore suffice. The return
+\code{wall-scalar/check/tiling.log} has no uncovered cell in any of
+the 35 tests and detects a deleted box.
+\end{proof}
+
+\begin{computation}\label{compacttest}
+On every box of Computation~\ref{tiling}, the regular and wall
+planes of \eqref{six} at $x=1/2+3\ii/16$ intersect only in zero.
+\end{computation}
+\begin{proof}[Verification]
+Use straight segments from zero and one to this point. The two
+programs in \code{compact-plane/} transfer \eqref{state} with the
+same scale on both paths within each test. The final row weights coincide.
+The initial regular step
+ends at $1/1024$ of the segment. The wall columns are the coordinate
+vectors for $\Omega,D_0,T_0$. Section~\ref{series} bounds the errors
+in the series and changes of basis.
+
+In \code{direct.cpp} (degree 19) the scale is a power of two near $\sqrt\kappa$.
+Let $A,W_b$ be the resulting six by three bases. For a proposed
+matrix $J$ the program bounds $|J[A\ W_b]-I|$ entrywise by $Q$
+and verifies $Qv<v$ for a positive vector $v$. This proves invertibility
+by contraction in the weighted maximum norm. The controls duplicate
+one and then all three regular columns in the wall block.
+
+For the second test \code{guard-build.sh} compiles the degree-21
+verifier generated by \code{guarded.py} from \code{verify.cpp},
+\code{flow.py}, \code{bounds.hpp} and \code{contour/core/plane.hpp}.
+Its affine box covers centre and half-width rounding and both paths
+use the same enclosed $\sqrt\kappa$ as scale. See
+Section~\ref{compactarith} for the $10^{-140}$ pad and the $24U,8U$
+product allowances. Write the regular basis as $P\binom I G$ in an
+invertible frame $P$. After the graph test of Section~\ref{graphs}
+the verifier checks
+\[
+ X=[-G\ I]P^{-1}W_b,\qquad |I-XJ|v<v
+\]
+in dimension three. Its projection has precisely the regular plane
+as kernel. The controls reject equal planes and a zero
+projected row. Either strict comparison suffices.
+
+The sixteen pairs of \code{direct} and \code{guard} logs, indexed
+from 0 to 15, cover the same box identifiers with identical endpoint
+bits. The direct tests use $88\,974$ leaves. The second verifier
+reads the split directions and makes $28\,107$ further splits. Both children
+include the cutting point. The checks in \code{feed.py} and
+\code{collect.py} require complete trees (a truncated tree must
+fail), the exact residue classes of identifiers modulo sixteen, the
+node counts, disjoint coverage and matching input and source digests.
+\end{proof}
+A nonzero solution cannot have zero state at a regular point. This
+excludes the entire bounded range.
+
+\section{A separating form for large products}\label{separate}
+Suppose $\kappa\ge10000$. We compare the planes along a complex
+path. The form is a difference of weighted squares on four fast
+coordinates plus a Hermitian form on two slow coordinates.
+
+Put $h=\kappa^{-1/2}$, $d=1-.36\ii$. Use the following constants,
+with the second choice confined to $n=1$.
+\[
+\begin{array}{c|ccc}
+ &t_0&\eta&\tau\\ \hline
+ k^2\ge3&1/2&.36&1.65\\
+ k^2<3&3/8&.6&.55
+\end{array}
+\]
+Our path, parametrised towards the wall, is
+\[
+ x=t(1+\ii\eta)\quad(0<t\le t_0),\qquad
+ x=1-yd,\quad y=1-t\quad(t_0\le t\le1).
+\]
+The two expressions agree at the join. Write $y_0=1-t_0$,
+$a=y+|c|$, $a_0=y_0+|c|$, $\lambda=y\sqrt a/h$ and $v=1/\lambda$.
+Stop the outward comparison at the largest $y_e\le y_0$ with
+$\lambda(y_e)\le128$. Thus either we stop at the join or we follow
+the second segment until $\lambda=128$. At the match
+$35<\lambda\le128$, with $49<\lambda$ for the smaller $k$, since
+$\lambda(y_0)\ge100 y_0^{3/2}$.
+
+\subsection{Coordinates}
+All complex square roots have positive real part. Here $\re N>0$,
+and $\MM$ avoids the nonpositive real axis because
+$\re(\MM/x)=n^2\re(1/x)+L+\kappa\im x>0$.
+Define
+\begin{align*}
+ \rho&=m_c/\MM,& R_b&=b_c/\MM,& S&=-R_b(2-\rho),& C&=x/\MM,\\
+ A&=Y-R_bW,& B&=\Omega-SW,&
+ A_1&=\theta Y-R_b\theta W,& B_1&=\theta\Omega-S\theta W .
+\end{align*}
+The slow coordinates are
+\[
+ Z=W-C(B+\rho A),\qquad T=\theta W-C(B_1+\rho A_1).
+\]
+They recover $W,\theta W$ by back substitution. For the fast ones put
+\begin{align*}
+ f_0&=A+A_1/\sqrt{\MM},& f_2&=A-A_1/\sqrt{\MM},\\
+ g_1&=B+B_1/\sqrt{\MM},& g_3&=B-B_1/\sqrt{\MM},\\
+ f_1&=g_1-\rho f_2/4,& f_3&=g_3-\rho f_0/4 .
+\end{align*}
+These changes are invertible. Let $m_0=\sqrt{n^2+Lt}$ and
+$f=\min(1,m_0^2/49)$. The fast contribution to the form $\mathcal Q$
+is
+\begin{equation}\label{fast}
+ \frac{100}{D_f^2}
+ \big(16|f_0|^2+|f_1|^2-(1+9f)(16|f_2|^2+|f_3|^2)\big).
+\end{equation}
+To this add a form on $(Z/h,T/(D_s h))$. We specify a Hermitian
+matrix by the triple $(p,o,q)$ representing
+$p|z|^2+2\re(\bar z o u)+q|u|^2$ on $(z,u)$.
+
+\subsection{Coefficients of the form}
+On the first segment set $D_f=8m_0$, $D_s=m_0$, $H_0=N/m_0^2$.
+The slow triple is
+\begin{equation}\label{firstform}
+ \left(-.75f,\quad 1.3\left(\frac1{\sqrt{H_0}}+
+       \frac{\ii\tau(1-f)}N\right),\quad-\frac{.75f}{|H_0|}\right).
+\end{equation}
+On the second segment put
+\[
+ s_0=n^2/k^2,\quad G=1-y(1-s_0),\quad H=N/k^2,\quad
+ J=\sqrt{Ga/a_0}\big(.4+7.6(y/y_0)^{3/2}\big).
+\]
+Here $D_f=kJ$, $D_s=k$. Write $v_J=v(y_0)=h/(y_0\sqrt{a_0})$.
+For $k^2\ge3$ use
+\begin{align}
+ p&=-.75f+6.5(1/y-2)/k^2
+       -\ind{k\ge100}4(1-2y)(1/128-v),\notag\\
+ o&=1.3\left(\frac1{\sqrt H}+
+            \frac{3.3\ii y(1-f)}{k^2\sqrt G H}\right),\label{secondform}\\
+ q&=-.75f(.35+1.3y)/|H|+.75(v-v_J).\notag
+\end{align}
+
+For $k^2<3$ the weights near the join need a different interpolation.
+Write $z_1=1-y/y_0$, $B_c=y^2/(y^2+c^2)$, $u=1/k$,
+$m_*^2=1+3L/8$, $N_*=1+L(3/8+9\ii/40)$, $f_*=m_*^2/49$,
+$I_*=k/\sqrt{N_*}$. The slow triple is $(F/y,O,E+.75(v-v_J))$,
+where
+\begin{align}
+ F&=-.75y_0 f_*+u^2 C_0,\notag\\
+ O&=1.3\left(I_*+\frac{.55\ii(1-f_*)k}{m_*N_*}\right)
+                  +u(C_1+\ii C_2),\label{smallform}\\
+ E&=-.75f_*|I_*|^2-.015 z_1+yuC_3 .\notag
+\end{align}
+For $c\ge0$ use $(a_1,a_2)=(3,3)$, for $c<0$ use $(0,2)$.
+In terms of Bernstein polynomials $B_{ij}(z)=\binom ij z^j(1-z)^{i-j}$,
+\[
+ C_j=\sum_{a=0}^{a_1}\sum_{b=1}^{a_2}
+       c_{jab}B_{a_1a}(B_c)B_{a_2b}(z_1).
+\]
+The coefficients are the exact binary64 entries, in lexicographic order
+of $(j,a,b)$, of \code{poscoef} and \code{negcoef}, respectively, in
+\code{contour/low/coeff.hpp}. For reproducibility their decimal inputs
+are given below, with a factor $10^{-5}$ understood
+before rounding.
+\begin{center}\scriptsize
+\begin{tabular}{@{}r|rrrrrr@{}}
+\toprule
+$j$&\multicolumn{6}{c}{$c\ge0$, six entries per line}\\\midrule
+0&296985&63713&41606&803179&45048&120915\\
+ &249377&201851&97449&91233&165425&78453\\
+1&82839&-10942&-122291&79226&-192261&-111884\\
+ &49896&-50318&-52123&-5894&-38280&-170203\\
+2&-56403&148370&76003&-16061&101371&64524\\
+ &14189&45366&24929&-11623&-7533&63413\\
+3&13177&-30213&-68511&54303&-111201&-79777\\
+ &-32659&-16157&21749&-11385&-58641&-178696\\\midrule
+ &\multicolumn{6}{c}{$c<0$, two entries per row}\\\midrule
+0&147209&133688\\1&11089&-136179\\2&-3425&48296\\3&-19040&-129409\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $k^2=3$ use the ordinary path and at $k=100$ include the
+correction. The joins are $1/2+.18\ii$ and $3/8+.225\ii$.
+There $m_0=k\sqrt G$, $H_0=H/G$, $J=8\sqrt G$, $v=v_J$.
+The fast scales agree. The first slow vector is $D$ times the
+second, $D=\diag(1,G^{-1/2})$. Thus the slow matrix on the
+second segment must equal $D^*P_{\rm first}D$, with $P_{\rm first}$
+given by \eqref{firstform}. On the ordinary path this follows from
+$3.3y_0=1.65$ and $.35+1.3y_0=1$. On the smaller path every $C_j$
+vanishes there, $m_*=m_0$ and $k/m_*=G^{-1/2}$, giving the same
+identity. The correction for $k\ge100$ vanishes at the ordinary
+join since $1-2y_0=0$, and at a distinct match since $v=1/128$.
+For each fixed parameter triple the form is continuous and piecewise
+$C^1$, with one-sided derivatives at saturation. No continuity in
+$k$ across the switches is needed.
+
+\subsection{Three sign tests}
+Write $v_a=\max(\sqrt\kappa\,t,\sqrt{\kappa t|1-c|})$ on the first
+segment. If $n\le6$ let $t_*$ be the first time $m_0=7$ or $v_a=28$.
+This occurs before the join since $\sqrt\kappa\,t_0\ge37.5$.
+Both quantities are nondecreasing.
+
+\begin{computation}\label{start}
+For $1\le n\le6$ the form \eqref{fast}, \eqref{firstform} at
+$t_*$ is positive definite on the regular plane. Put
+\[
+ (L_s,R_s,V_s)=(Lt_*,\sqrt\kappa\,t_*,\kappa(1-c)t_*).
+\]
+For $\eta=.36$, $\tau=1.65$ the test holds on the faces
+$L_s=49-n^2$, $R_s=28$ or $V_s=\pm784$ of
+$[0,49-n^2]\times[0,28]\times[-784,784]$.
+For $\eta=.6$, $\tau=.55$, $n=1$, take the last three faces with
+$L_s\le.75$. On these closed faces use the regular plane of the
+scaled initial system of Section~\ref{steps}, including its
+continuous extension to $R_s=0$.
+\end{computation}
+The first hitting rule gives exactly these alternatives since
+$v_a^2=\max(R_s^2,|V_s|)$ at $t_*$ and $L_s<2(3/8)$ on the
+smaller path. The scaled coefficients below need no physical
+interpretation of independent $V_s$ at $R_s=0$.
+The four faces for each of six orders and three additional faces
+give 27 roots. The partitions in \code{contour/core/sections.log}
+and \code{contour/low/axis.log} are checked by \code{replay/core.cpp}
+on $4\,469$ leaves, using positivity of the restricted Gram matrix
+as in Section~\ref{graphs}. See \code{replay/core.log}.
+At $n=1$, $(L_s,R_s,V_s)=(48,12,156)$ the controls negate the
+positive fast term and the mixed coefficient separately.
+
+\begin{computation}\label{monotone}
+Under \eqref{large} with $\kappa\ge10000$, the derivative
+$\dd\mathcal Q/\dd t$ along \eqref{six} is positive definite on
+the first segment wherever $m_0\ge7$ or $v_a\ge28$ and, if
+$y_e<y_0$, on the second segment from the join to the match.
+At a break take the one-sided derivatives of the positive-length
+pieces being traversed.
+\end{computation}
+Section~\ref{charts} derives the finite matrices and their 83 parameter
+boxes. The formal test \code{contour/identities.py} compares 78
+generator and product identities. Using the same coefficient formulae
+with an independent subdivision, \code{replay/derivative.cpp} records
+$60\,619$ positive boxes and 456 excluded by necessary constraints in
+\code{replay/derivative.log}.
+
+\begin{computation}\label{end}
+Under the same hypotheses, $\mathcal Q$ at $y_e$ is negative definite
+on the wall plane.
+\end{computation}
+Here and in Section~\ref{wall} let $y=y_e$, $w=y/a$,
+$\xi=ky$, $\chi=y/\lambda=h/\sqrt a$. We have
+$\kappa y^3=\lambda^2 w$, hence
+$\xi\le1.89(\lambda^2w)^{1/3}<49$. The following table gives all
+13 initial boxes before intersection with necessary inequalities.
+A ray means $\lambda=128$, $0\le y\le y_0$. A cap means $y=y_0$,
+with $\lambda$ from 35 to 128, or 49 to 128 at the smaller join.
+In every row $0\le w\le1$. Free $s_0$ ranges over $[0,1]$,
+and at specified $n$ we take $s_0=n^2/k^2$.
+\begin{center}\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Join and end&Sign of $c$&Frequency interval&Order&Boxes\\\midrule
+Smaller, ray and cap&both&$1\le k\le1.732051$&1&4\\
+Ordinary, ray&$-$&$0\le\xi\le49$&free $s_0$&1\\
+Ordinary, ray&$+$&$[0,2],[2,49]$ in $\xi$&free $s_0$&2\\
+Ordinary, cap&$-$&$.866\le\xi\le49$&free $s_0$&1\\
+Ordinary, cap&$+$&$.866\le\xi\le2$&1, 2, 3&3\\
+Ordinary, cap&$+$&$[2,8],[8,49]$ in $\xi$&free $s_0$&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lower bounds on $\lambda$ for the caps follow from
+$100(1/2)^{3/2}>35$ and $100(5/8)^{3/2}>49$. Cap and ray meet at
+128. On the ordinary cap $\xi=k/2\ge\sqrt3/2>.866$, so $\xi<2$
+forces $n\le3$. At $\xi=2$ the last row includes $n=4$. The speed
+signs meet at $w=1$, where we use the positive choice.
+The wall transfer in \code{replay/wall.cpp} uses
+the trees from \code{contour/joint/} and \code{contour/low/}.
+Of $448\,191$ leaves, $13\,783$ are excluded by necessary inequalities
+and $434\,408$ pass the negative Gram test of Section~\ref{wall}.
+In \code{replay/}, \code{small-neg.log} covers the two negative
+small-join trees. The other eleven trees have 41 logs in all.
+Each uses all residue classes of the leaf number, with the moduli
+listed in \code{REPLAY.md}.
+
+\subsection{Conclusion of the modal argument}
+A nonzero solution has nonzero state throughout the open path.
+For $n\ge7$ the form tends to zero at the axis since the state is
+$O(x^{n/2})$ and the coordinate changes stay bounded for fixed
+parameters. Integrate the strict derivative from a positive time to
+$t_0/2$ and let the starting time decrease to zero. The form is then
+nonnegative at $t_0/2$ and strictly positive at the join. For $n\le6$
+start with Computation~\ref{start} at $t_*<t_0$. In either case
+Computation~\ref{monotone} and continuity give strict positivity at
+the match, including when $\lambda(y_0)=128$ or less and the join
+itself is the match. This contradicts Computation~\ref{end} for a
+common nonzero solution. Together with
+Sections~\ref{axis} and \ref{compact} this proves $m(R,\alpha,n)<0$
+for each mode.
+
+\section{Uniform decay}\label{decay}
+Fix $R>0$. For $n=0$ one has
+\[
+ W(r)=-\ii l\int_0^r t u_z(t)\dd t,\qquad
+ |W(r)|\le lr\norm{u_z}/\sqrt2 .
+\]
+Integration in $r\dd r$ gives $\norm W\le l\norm{u_z}/2$, so $2|\ip W{u_z}|\le l\norm u^2$. On this angular type
+the upper numerical bound improves to $-\nu j_0^2+l$.
+This excludes a neighbourhood of $l=0$ for this order.
+
+If a sequence of modal eigenvalues approached the imaginary axis,
+then in the strip $\re s\ge-1$ we would have by \eqref{nr}
+\[
+ L+\max(j_0^2,(|n|-1)^2)\le2R,\qquad |\im s|\le l+1 .
+\]
+Extract one angular order and a convergent subsequence in $(l,s)$.
+The preceding estimate excludes $(0,0)$ in $(l,n)$, and at $l=0$,
+$n>0$ the triangular Stokes and heat equations exclude neutrality.
+At every other limit \eqref{block} is invertible, since we have
+excluded neutral modes. Its inverse exists nearby as well, a
+contradiction. This proves $M(R)<0$.
+
+For any fixed $\zeta$ with $\re\zeta>M(R)$ we claim
+\begin{equation}\label{uniformres}
+ \sup_{\alpha,n}\norm{(\zeta-\LL_{R,\alpha,n})^{-1}}<\infty .
+\end{equation}
+This is uniform in the modes for each fixed $\zeta$. Reflect to
+$n\ge0$. The numerical range gives a bound of one when
+$\nu[L+\max(j_0^2,(n-1)^2)]\ge2-\re\zeta$.
+For $n=0$, $l\le(\re\zeta-M(R))/2$, use the improved estimate and
+$M(R)\ge-\nu j_0^2$ (the axial heat mode counts in the supremum even at a frequency of measure zero) to obtain $2/(\re\zeta-M(R))$.
+On the remaining compact sets use the continuous inverse of
+\eqref{block}. For negative frequencies use the estimate with
+$\bar\zeta$ after reflection and conjugation.
+
+\subsection{The pipe operator}
+On the infinite pipe $A=P\lap$ on $\calD(\LL_R)$ is negative
+self-adjoint. To prove this, for $f\in\HH$ solve
+\[
+ \ip u v+\ip{\grad u}{\grad v}=\ip f v
+ \qquad(v\in H^1_0\cap\HH)
+\]
+in this closed subspace of $H^1_0$ by coercivity. On each slab
+$D\times(j-2,j+2)$, $j\in\Z$, the residual $f-u+\lap u$ is a
+gradient $\grad p_j$. Indeed it annihilates the kernel of divergence
+on $H^1_0$ of the slab by extension by zero. On a bounded domain
+star-shaped with respect to a ball, divergence has a bounded right
+inverse $L^2_0\to H^1_0$ on mean-zero data
+\cite[(1.3) and Theorem 3.2, p.~9]{duran}. The slab is convex.
+Using translates of one inverse and duality, we obtain
+$\norm{p_j}_2\le C(\norm f_2+\norm u_{H^1})$ with mean removed.
+All norms here are on the four-unit slab. Use translates also for
+the cutoff and rounding below.
+
+Choose a smooth axial cutoff $\varphi$ equal to one on $[j,j+1]$,
+supported in $(j-3/2,j+3/2)$. Round off the slab ends outside its
+support to obtain a smooth bounded domain. The Dirichlet Stokes
+problem for $(\varphi u,\varphi p_j)$ has forcing
+\[
+ \varphi(f-u)-2\varphi'\partial_z u-\varphi''u+
+       \varphi' p_j e_z
+\]
+and divergence $\varphi'u_z\in H^1$, of mean zero by integrating
+$\grad\cdot(\varphi u)$ with zero trace. The smooth-domain estimate
+of Section~\ref{op} now bounds $\norm u_{H^2}$ on the unit slab by
+$C(\norm f_2+\norm u_{H^1})$ on the four-unit slab. Sum squares
+using bounded overlap.
+Now $u\in H^2$, and the local gradients agree on overlaps. Pressures
+can be adjusted by constants successively along the pipe to give a
+global gradient in $L^2$. It is orthogonal to $\HH$. To see the last
+point directly, subtract the cross-sectional mean from the pressure.
+The remainder is in $H^1$ by disc Poincar\'e. The axial derivative of
+the mean is in $L^2(\R)$ and is approximated there by derivatives of
+$H^1(\R)$ functions, by cutting out a shrinking neighbourhood of
+frequency zero. Thus $(1-A)u=f$. As in the modal argument the
+symmetric inverse has dense range, giving self-adjointness.
+The disc inequality gives $A\le-j_0^2$.
+
+The lower order part $B=\LL_R-\nu A$ satisfies
+\[
+ \norm{Bu}\le\norm{\grad u}+2\norm u
+ \le\delta\norm{Au}+\big(2+(4\delta)^{-1}\big)\norm u
+ \quad(\delta>0)
+\]
+by integration by parts. Since $\nu A$ generates an analytic
+semigroup and the relative bound $\delta/\nu$ can be arbitrarily
+small, \cite[Theorem III.2.10]{engel} gives analytic generation on
+the same domain.
+
+\subsection{Fourier decomposition and growth bound}
+Fourier transform in $z$ and Fourier series in $\tht$ give the
+orthogonal sum over $n$ of the direct integrals of $\HH_{\alpha,n}$.
+Indeed, testing orthogonality to gradients against products of
+compactly supported smooth frequency functions and a countable dense
+set in $H^1(D)$ gives orthogonality to every $G_\alpha p$ off one
+null set. The converse follows by integration. The projections are
+measurable by Gram--Schmidt on these gradients, replacing a dependent
+vector by zero. Rotations commute with the projections.
+
+Let $\mathcal T$ act mode by mode on fields in the fibre domains
+almost everywhere, requiring both the field and its modal image to
+be measurable and square integrable. Plancherel for Cartesian derivatives and the wall
+trace give inclusion of the transformed $\LL_R$ in $\mathcal T$.
+Take a real $\zeta_0>1$ sufficiently large in the resolvent of
+$\LL_R$. The fibre inverses are measurable by \eqref{block} and the
+separate heat block, and bounded by $1/(\zeta_0-1)$. They give a
+bounded inverse of $\zeta_0-\mathcal T$, as the images of the solution
+field are $\zeta_0u-f$. Surjectivity for the smaller operator and
+injectivity for the larger one imply equality of domains. The same
+inverse construction using \eqref{uniformres} puts the whole half-plane
+$\re\zeta>M(R)$ in the resolvent.
+
+For uniformity in the period, also form the Hilbert direct sum of
+the modal spaces over \emph{all} real $\alpha$ and integer $n$ with
+counting measure. The diagonal Stokes operator on its maximal domain
+is self-adjoint by the spectral theorem, or by the uniformly bounded
+inverses at $\pm\ii$. Finite-support vectors are dense even in this
+sum. Summing the gradient identity gives the same relative estimate
+for $B$, so the perturbation theorem again gives an analytic
+semigroup. By \eqref{uniformres} each $\re\zeta>M(R)$ gives an
+inverse on the maximal modal domain, since the image of the solution
+is $\zeta u-f$. At large real $\zeta$ inclusion, surjectivity on the
+generator domain and injectivity on the maximal domain again give
+equality. Each frequency projection commutes with this resolvent and
+hence with the semigroup.
+
+For a period $b$ the summands with $\alpha\in(2\pi/b)\Z$ reduce this
+operator and its semigroup. To identify the Cartesian domain, the
+periodic Stokes operator is self-adjoint by the same weak proof on
+one period. In this case the residual has a periodic pressure.
+Indeed any mean-zero $L^2$ function on a period cell has a divergence
+right inverse vanishing on the whole boundary of the convex cut-open
+cell \cite{duran}, hence periodic after identifying the ends.
+Duality gives a pressure on the quotient. Test with periodisations of
+compactly supported tests to obtain the local equations on the
+extension. The same rounded slabs give $H^2$ regularity, here with a
+constant that may depend on $b$.
+The Fourier inclusion and resolvent proof therefore apply on each
+period, including the full zero coefficient.
+
+For an analytic semigroup the growth bound equals the spectral bound
+\cite[Corollary IV.3.12(iii)]{engel}. Apply this to the infinite pipe and
+the counting-measure sum with exponent $M(R)/2>M(R)$. The larger of
+the two constants works in Theorem~\ref{main}.\qed
+
+\clearpage
+\section{Verification of the energy margin}\label{energyproof}
+For Computation~\ref{energy} take $\nu=1/81$, $n\ge1$ and denote
+the spectral variable by $\lambda$. Put $\phi_\pm=u_r\pm\ii u_\tht$, $w=u_z$,
+$s=\lambda+\nu l^2$, $\Delta^{(0)}_m=\partial_r^2+r^{-1}\partial_r-m^2/r^2$.
+Taking the radial equation plus or minus $\ii$ times the azimuthal
+equation of the energy operator yields
+\begin{align*}
+ \nu \Delta^{(0)}_{n+1}\phi_+-(p'-np/r)+rw&=s\phi_+,\\
+ \nu \Delta^{(0)}_{n-1}\phi_--(p'+np/r)+rw&=s\phi_-,\\
+ \nu \Delta^{(0)}_n w-\ii lp+r(\phi_++\phi_-)/2&=sw,\\
+ (\phi_+'+(n+1)\phi_+/r+\phi_-'-(n-1)\phi_-/r)/2+\ii l w&=0 .
+\end{align*}
+The four Taylor series for $\phi_+,\phi_-,w,p$ have leading powers
+$r^{n+1},r^{n-1},r^n,r^n$, respectively, times series in $r^2$
+with coefficients $a_k,b_k,c_k,d_k$. Negative indices mean zero.
+There are three free data $a_0,b_0,c_0$. At the first order
+\[
+ b_1=-(n+1)a_0-\ii lc_0,\qquad
+ d_0=2\nu b_1-sb_0/(2n).
+\]
+For $k\ge1$ define
+\begin{align*}
+ 4\nu k(k+n)c_k&=\ii l d_{k-1}-(a_{k-2}+b_{k-1})/2+s c_{k-1},\\
+ R_1&=s a_{k-1}-c_{k-1},\qquad
+ R_2=s b_k-c_{k-1}+4\ii\nu l(k+n)c_k .
+\end{align*}
+Then
+\begin{align}
+ a_k&=\frac{(k+n)R_1-kR_2}{8\nu k(k+n)(k+n+1)},&
+ d_k&=-\frac{(k+n)R_1+kR_2}{4k(k+n)},\label{energyseries}\\
+ b_{k+1}&=-\frac{(n+k+1)a_k+\ii l c_k}{k+1} .\notag
+\end{align}
+Indeed $\Delta^{(0)}_m r^{m+2k}=4k(k+m)r^{m+2k-2}$.
+Eliminating $b_{k+1}$ by divergence leaves the two equations
+$4\nu k(k+n+1)a_k-2kd_k=R_1$ and
+$-4\nu(k+n)(n+k+1)a_k-2(n+k)d_k=R_2$, which give
+\eqref{energyseries}.
+
+Let $\mathcal D_E$ be the determinant of the three wall velocities
+$(\phi_+,\phi_-,w)$ obtained with the three unit vectors of free data.
+The series converge by the bound below. They include all smooth
+solutions at the axis. To see this without any analyticity assumption
+on the eigenfunction, subtract the series matching its leading data.
+Every derivative of the difference vanishes at zero by the recursion.
+Adjoin the pressure equation
+\[
+ (\Delta^{(0)}_n-l^2)p=2w+rw'+\ii lr u_r
+\]
+from divergence of the symmetric production. The four fields and
+their $r\partial_r$ derivatives now satisfy $r q'=B(r)q$ with $B$
+bounded up to zero, by the displayed second-order equations. Thus
+$\norm{q(r_1)}\le(r_1/r_0)^C\norm{q(r_0)}$ for $0<r_0<r_1$
+and a fixed $C$. Letting $r_0$ decrease to zero proves uniqueness.
+Conversely the series give smooth Cartesian fields and nonzero data
+give nonzero velocity. In particular exclusion of zero from the
+determinant rules out an energy eigenvalue.
+
+\subsection{An explicit bound for the omitted coefficients}
+For the real interval variable $\xi$ (either $l$ or $\lambda$) carry
+the value and derivative of each coefficient. Set
+$N(z)=|z|+|\partial_\xi z|$, so $N(zw)\le N(z)N(w)$.
+Use bounds $A\ge N(l)$, $S\ge N(s)$ and let $Y_k$ be the maximum of
+$N$ on $a_k,b_{k+1},c_k,d_k$. Put
+\begin{align*}
+ g_c&=\frac{A+1+S}{4\nu k(k+n)},&
+ r_2&=S+1+\frac{A(A+1+S)}k,\\
+ g_a&=\frac{S+1}{8\nu k(k+n+1)}
+       +\frac{r_2}{8\nu(k+n)(k+n+1)},&
+ g_p&=\frac{S+1}{4k}+\frac{r_2}{4(k+n)},\\
+ g_b&=\frac{(n+k+1)g_a+A g_c}{k+1},&
+ \theta_k&=\max(g_a,g_b,g_c,g_p).
+\end{align*}
+Compute $k=1$ separately by the recursion. For $k\ge2$, with $Z=\max(Y_{k-1},Y_{k-2})$ the first equation bounds $N(c_k)$
+by $g_c Z$, then $N(R_1),N(R_2)$ by $(S+1)Z,r_2Z$.
+The other three bounds follow on substituting in \eqref{energyseries}.
+Each multiplier decreases to zero. Therefore if $K\ge1$ and
+$\theta=\theta_{K+1}<1$,
+\[
+ \sum_{k>K}Y_k\le
+ \frac{2\theta}{1-\theta}\max(Y_K,Y_{K-1})
+\]
+by grouping successive pairs. This also proves convergence with any
+fixed geometric weight on the coefficients, by starting sufficiently
+far out. It justifies termwise differentiation and gives a tail
+allowance for both the wall values and their parameter derivatives.
+
+\subsection{Interval decisions}
+The files \code{n1.boxes} through \code{n10.boxes} in \code{certificates/energy/}
+specify 125 spectral intervals at $l=0$ and 206 frequency intervals
+at $\lambda=\lambda_0$. The checker \code{check_energy.py} there in \code{piece} mode
+sets the claim parameters itself, checks the endpoints and coverage
+in rational arithmetic, and reevaluates the determinant by the above
+series with 128-bit \code{mpmath.iv} intervals. It takes $K\ge4$
+and adds the tail to both components of each complex entry before
+forming the determinant.
+For centre $\xi_0$ and half-width $\delta$ the mean value theorem
+on real and imaginary parts gives the enclosure
+\[
+ \mathcal D_E(\xi_0)+[-\delta,\delta]\,
+         \partial_\xi\mathcal D_E([\xi_0-\delta,\xi_0+\delta]).
+\]
+Either this or direct interval substitution must strictly exclude zero in
+some component, with subdivision allowed. The ten \code{check} logs
+record $6\,609$ accepted subintervals and no failures. Thus all
+the intervals in Computation~\ref{energy} are covered.
+
+\section{Enclosures for the differential equations}\label{arithmetic}
+We give the details common to Computations~\ref{zero},
+\ref{compacttest}, \ref{start}, \ref{monotone} and \ref{end}.
+An interval test here proves an inequality everywhere in a closed
+box. Proposed cutting points, bases and approximate inverses can
+be chosen by ordinary floating point calculations. They enter the
+proof only through the inequalities checked after the choice.
+
+\subsection{Parameter arithmetic}
+In \code{replay/model.hpp} a parameter box is mapped affinely to a
+cube $[-1,1]^d$, $d\le5$. A complex number depending on the parameters
+is enclosed by a polynomial of total degree two and a disc about zero.
+The polynomial coefficients are binary64 pairs. Absolute values below
+are Euclidean lengths. Let $P,Q$ have sums of lengths of linear
+coefficients $p,q$, quadratic coefficients $u,v$, and total coefficient
+sums $S_P,S_Q$. In multiplying, the omitted monomials have sum at most
+\[
+ u(q+v)+pv.
+\]
+For input radii $r,s$ add $S_Ps+S_Qr+rs$. The affine image of
+$[a,b]$ includes a disc of radius $4\eps(|a|+|b|)+10^{-146}$ for
+centre and half-width rounding, with $\eps$ as below.
+
+Set $\eps=1.12\cdot10^{-16}>2^{-53}$. There are
+at most 21 coefficients and each output coefficient is a sum of at
+most four complex products. Each real part or imaginary part of a
+product costs two real products and one addition. Bounding the error
+along a sum of $j$ operations by $j\eps/(1-j\eps)$ times the sum of
+absolute contributions, and counting each monomial pair once, gives
+the allowance $48\eps S_PS_Q$, or $12\eps S_PS_Q$ for scalar
+multiplication. For addition one can charge
+$\eps/(1-\eps)$ times the absolute rounded output in each real
+component apart from underflow. A length computed by squaring,
+adding and taking a square root needs at most $5\eps$ in relative
+error, and the sum of at most 21 lengths needs at most $40\eps$.
+The absolute allowance $10^{-146}$ covers underflow, including the
+square root of a few units of $2^{-1074}$ lost in a squared length.
+Halving and re-expanding the cube adds $10^{-13}$ times the
+coefficient sum to the inherited error. Indeed each monomial yields
+at most four terms with total weight at most one and each coefficient
+sums at most 21 contributions (at most two from any one square).
+
+For nonnegative sums and products the guard $g=1+10^{-12}$ allows
+up to $1000$ accumulated rounding factors, since
+$(1-\eps)^{-1000}<1+1.2\cdot10^{-13}$. Count these in an expanded
+summand, adding counts for a product (twice for a square), taking
+the larger count for a sum and charging the new rounding in either
+case. This count restarts at each padded bound. For instance a
+three-factor matrix product of order at most six adds at most
+$2(6+1)$ factors per summand. In the transfer row bounds there are
+at most six terms per row, each with at most two geometric factors,
+and the residual adds two further geometric quotients. Even allowing
+$60$ factors per quotient and $20$ per row sum gives less than $300$.
+Subtractions in denominators and the wall weights are treated
+separately below. The checks apply to the operands themselves.
+For example, each row bound is checked before updating the largest
+residual, and each matrix entry before taking a minimum. A non-finite
+bound stops the calculation even on a box eligible for subdivision.
+
+Complex reciprocal and square root need only approximate centres.
+For a proposed reciprocal $u$ put $H=1-uP$ and verify $|H|\le t<.92$.
+Use $u(1+H+H^2)$ with extra radius $|u|t^3/(1-t)$.
+For a proposed square root $s$ require $\re s>0$ and a disc about
+$s^2$ containing the input and missing the nonpositive real axis.
+With $H=(P-s^2)/s^2$, $|H|\le t<.92$, use
+$s(1+H/2-H^2/8)$ and radius $|s|t^3/(16(1-t))$ by the binomial
+series. These polynomial operations carry their own disc errors.
+In the derivative test \code{replay/forms.py} encloses small
+non-dyadic constants, including rational quotients and path
+directions, with radius $10^{-15}$. The 56 interpolation entries
+instead define exact binary64 data.
+
+\subsection{The separate arithmetic for the compact comparison}
+\label{compactarith}
+The second calculation in \code{compact-plane/bounds.hpp} uses
+$U=2.3\cdot10^{-16}>2\cdot2^{-53}$ and pads positive bounds by
+multiplying by $1+10^{-12}$ and adding $10^{-140}$. The polynomial
+truncation bound is as above. For propagation of input errors and
+rounding in products take the larger sums of absolute real and
+imaginary components. The product allowance is $24U$ times their
+product, or $8U$ for a scalar. Addition uses $U$ times the sum of
+absolute output components and the absolute pad.
+
+Here the reciprocal is expanded at $z$ with coefficients $v,-v^2,v^3$,
+$v=\bar z/|z|^2$, and the positive square root at $x=\kappa$ with
+coefficients $\sqrt x,1/(2\sqrt x),-1/(8x\sqrt x)$.
+The checked ranges are $10^{-32}<\operatorname{fl}(|z|^2)<10^{32}$
+and $10^{-4}<x<10^6$. With unit roundoff $u_0=2^{-53}$ the squared
+norm has relative error at most $3u_0$ in this range, and component
+division gives norm error less than $6u_0|v|$. A complex multiplication
+costs less than $6u_0$ times the product of norms. The first three
+powers thus cost less than $40u_0$ relative error, and the real
+square root coefficients less than $10u_0$. The allowance $128U$
+on the weighted magnitudes covers both. If $d$ bounds distance
+from the centre and $m\le|z|$, the tails are bounded respectively by
+\[
+ \frac{d^3}{m^3(m-d)}\quad(d<.9m),\qquad
+ \frac{\sqrt x(d/x)^3}{16(1-d/x)}\quad(d/x<.9).
+\]
+Use lower bounds for denominators and pad final bounds.
+In series and graph estimates the rows have at most six entries,
+with factors $1+10^{-12}$ or $1+10^{-11}$. The geometric denominators
+exceed $.019$, so product rounding there costs less than $60u_0$
+in the ratio. For three matrix factors even a lost subnormal in the
+first product multiplied by an entry of the last factor is covered by
+the absolute pad, since finite squared lengths bound such entries by
+$2^{513}$. The final comparison on a positive vector includes the
+absolute allowance. A control explicitly tests a length $2^{-600}$.
+
+\subsection{Bilinear integrals on the last interval}\label{integrals}
+Here are the transfer details for Computation~\ref{zero}. Use state
+$(a,p)$ with $p=x\dot a/T$, $T=16$. Rescaling the two initial
+derivative columns by positive factors gives $(a,16f,16g,256h)$ and preserves the tests.
+On each of 16 equal steps start the two homogeneous transfers from
+the identity. For each homogeneous $J$ column $j$ also solve the
+$\Omega_{\rm ax}$ system for $(g,q)$ from zero data with $+j$ added to
+$\dot q$. For any homogeneous $\Omega_{\rm ax}$ column $(a,p)$,
+\[
+ (a q-p g)^{\displaystyle\cdot}=a j .
+\]
+This gives all four integrals without quadrature. If $A_i,B_i,K_i$
+denote the two transfers and the integral matrix of successive
+steps, their composition is
+\[
+ A_2A_1,\quad B_2B_1,\quad K_1+A_1^{\mathsf T}K_2B_1 .
+\]
+
+For step length $\delta=1/16$ starting at $s_0$ in the scaled
+variable of Section~\ref{axis}, write $z=(s_1-s_0)/\delta$,
+$x_0=x(s_0)$, $X=\delta y/x_0$. Clearing the denominator gives
+\[
+ (1+Xz)v'=(M_0+zM_1+z^2 M_2)v,\qquad
+ v_{j+1}=\frac{(M_0-jXI)v_j+M_1v_{j-1}+M_2v_{j-2}}{j+1}.
+\]
+Indeed the momentum coefficient before clearing is
+$\delta(y^2/(4Tx)+W+Rz)$ for $\Omega_{\rm ax}$, and the same with $U$
+in place of $W+Rz$ for $J$, where
+\[
+ U=b_1^2/(4T),\quad
+ W=U+\ii\lambda^2[w(1-s_0)-\epsilon(1-w)]/(4T),\quad
+ R=-\ii\delta\lambda^2 w/(4T).
+\]
+A bound for the maximum row sum of $\sum|M_i|$ is
+\[
+ B=\delta\max\left(\frac{T}{x_0},
+ \frac{y^2}{4Tx_0}+(1+|X|)(1+\max(|U|,|W|+|R|))\right).
+\]
+The verifier divides series by $x$ before integrating through degree
+$N=24$. With $\rho=|X|+B/(N+1)<1$ the maximum over components of the
+absolute tail sum is at most
+\[
+ \frac{\rho}{1-\rho}\sum_{j=N-2}^N\norm{v_j}_\infty .
+\]
+Indeed sum the recurrence first to any finite cutoff. Each shifted
+component sum is at most this sum of three norms plus the maximum
+tail sum to that cutoff. Rearrange and take the limit. The program
+requires $\rho<.85$ for the driving and forced columns together.
+It allows two octant refinements and further box splits. On the cap
+the threshold $.600000000001$ exceeds $3/5$. At $y=b_1=0$,
+$w=.5625$, positive sign and $\lambda=56$, the controls reject
+raising the required lower threshold to 64 and negating $g$.
+
+\section{Certified continuation of the two planes}\label{series}
+After each transfer we change basis and enclose the plane as a graph.
+
+\subsection{Coefficients on a step}
+\label{steps}
+Let $z$ run from 0 to 1 on one step. In the order of \eqref{state}
+write $P=(Y,\Omega,Z_0,D_0,T_0,F_0)^{\mathsf T}$. The ordinary step equation is
+\begin{equation}\label{transfer}
+ P'=\delta_0 K(z)P,\qquad K(z)=\frac{b_* A}{1-pz}
+                      +\frac{B}{1-qz}+D_*+zE_* .
+\end{equation}
+The matrix $A$ exchanges triples, multiplying the return into the
+lower triple by $a_*$. With $X=u\Omega$, $H_*=u(D_0+T_0)+bZ_0$,
+\[
+ BP=(X,-X,0,-H_*,2H_*,uF_0)^{\mathsf T}.
+\]
+The polynomial part has zero upper triple and lower triple
+\[
+ ((\ell+m+m_1z)Y,\quad
+   (\ell+m+m_1z)\Omega-(m+m_1z)Y,\quad \ell Z_0+r_b\Omega).
+\]
+The following substitutions follow by multiplying \eqref{simple}
+by the derivative of $x$ divided by $2x$.
+
+\paragraph{Bounded range.}
+For $x=x_0+\delta z$ and $N_0=n^2+Lx_0$, use
+\begin{align*}
+ (\delta_0,b_*,p,q)&=(\delta/2,1/x_0,-\delta/x_0,-L\delta/N_0),\\
+ (a_*,\ell,m,m_1)&=(n^2,L,\ii\kappa(1-c-x_0),-\ii\kappa\delta),\\
+ (r_b,u,b)&=(r_*,2L/N_0,4\ii\kappa n^2/(r_* N_0)).
+\end{align*}
+On the initial step $x=\delta z$, put $x_0=0$ in the nonsingular
+coefficients, multiply $\ell,m,m_1,r_b,u,b$ by $\delta$ and
+take $\delta_0=1$. Omit the $A$ term on the right and replace the
+left side by
+\begin{equation}\label{initial}
+ 2P'+(nI-A)P/z .
+\end{equation}
+This is precisely extraction of the factor $z^{n/2}$.
+The initial upper triple is free and the lower one is $n$ times it.
+
+\paragraph{Regular plane at the start of the form test.}
+Write $X_0=1+\ii\eta$, $x=t_* X_0(\sigma+\delta z)$,
+$\ell=Lt_* X_0\sigma$, $v_*=\sqrt\kappa\,t_* X_0\sigma$,
+$V_*=\kappa(1-c)t_*X_0\sigma$, $N_0=n^2+\ell$. With scale
+$r_*=\sqrt\kappa$ and $g=\delta/\sigma$ the coefficients are
+\begin{align*}
+ (\delta_0,b_*,p,q)&=(g/2,1,-g,-g\ell/N_0),\\
+ (a_*,m,m_1)&=(n^2,\ii(V_*-v_*^2),-\ii g v_*^2),\\
+ (r_b,u,b)&=(v_*,2\ell/N_0,4\ii v_* n^2/N_0).
+\end{align*}
+At the axis evaluate $\ell,v_*,V_*$ at $\delta$ in place of $\sigma$.
+Use \eqref{initial}, $\delta_0=1$, $q=-\ell/n^2$,
+$u=2\ell/n^2$, $b=4\ii v_*$, $m=\ii V_*$ and $m_1=-\ii v_*^2$.
+Thus only the three face parameters in Computation~\ref{start}
+are needed. The coefficients are continuous at $R_s=0$, and so is
+the plane, by the locally uniform initial series bound below and
+continuous dependence on the remaining steps. The first block ends at $1/256$ of the distance and
+eight doublings reach the section, each with four equal steps except
+the last two, which use eight each.
+
+\paragraph{Wall plane at the match.}
+Use $x=1-yd(\sigma+\delta z)$ from the wall inwards, $y=y_e$,
+$r_*=1/\chi^2$, and multiply the lower triple in \eqref{state}
+by $\chi$. For $x_0=1-yd\sigma$, $H_0=1-yd\sigma(1-s_0)$ take
+\begin{align*}
+ (\delta_0,b_*,p,q)&=(-\lambda d\delta/2,1/x_0,yd\delta/x_0,
+                                    yd\delta(1-s_0)/H_0),\\
+ (a_*,\ell,r_b)&=(s_0(\xi/\lambda)^2,(1-s_0)(\xi/\lambda)^2,1),\\
+ (u,b)&=(2\chi(1-s_0)/H_0,4\ii\chi w s_0/(\lambda H_0)),\\
+ (m,m_1)&=(\ii(wd\sigma-\operatorname{sgn}(c)(1-w)),\ii wd\delta).
+\end{align*}
+In fact $\chi^2\kappa=1/a$ and the multiplier from $\chi\theta$ to
+step differentiation is $-\lambda d\delta/(2x)$.
+These entries stay bounded as $y$ decreases to zero. Start with the
+three coordinate vectors for $\Omega,D_0,T_0$ and take 64 equal steps.
+
+\subsection{Series remainder}
+For a column of power series use the complete sequence space with norm
+\[
+ \norm P_w=\max_i\frac{\sum_{j\ge0}|P_{j,i}|}{w_i},\qquad w_i>0 .
+\]
+At the axis the lower weights are $n$ times the upper weights.
+Suppose $|p|\le p_0<1$, $|q|\le q_0<1$. A bound $\rho$ for
+multiplication by $\delta_0 K$ is the weighted maximum row sum of
+\[
+ |\delta_0|\left(\frac{|b_*|\,|A|}{1-p_0}+
+        \frac{|B|}{1-q_0}+|D_*|+|E_*|\right),
+\]
+omitting the first term at the axis. Here and below matrix absolute
+values are entrywise. Each row weights entry $(i,l)$ by $w_l/w_i$.
+This estimate follows by summing absolute convolutions in each
+component before taking the maximum.
+
+For ordinary steps the inverse of differentiation into degree $j$
+divides by $j$. For \eqref{initial} the corresponding matrix is
+\[
+ ((n+2j)I-A)^{-1}=\frac{(n+2j)I+A}{(n+2j)^2-n^2}.
+\]
+It is entrywise nonnegative and decreasing in $j$, with weighted row
+sums $1/(2j)$ because the lower weights are $n$ times the upper ones. On forcing starting at degree $N$ the inverse therefore
+has norm at most $1/(\gamma_*(N+1))$, where $\gamma_*=2$ at the
+axis and 1 elsewhere. Entrywise domination by the first inverse
+matrix justifies this estimate for sums over degrees.
+
+Let $P$ now be the polynomial obtained through degree $N$ by applying
+these inverses to the successive coefficients of $\delta_0 KP$.
+Set
+\[
+ R=[z^N]KP,\quad U=b_*A[z^N]\frac{P}{1-pz},\qquad
+ V=B[z^N]\frac{P}{1-qz}
+\]
+with $U=0$ at the axis. After the first residual coefficient $R$,
+the coefficients of $KP$ in degrees $N+j$, $j\ge1$, are
+$p^j U+q^j V+\ind{j=1}E_*P_N$.
+If $\rho<\gamma_*(N+1)$, inversion on the unknown tail is a
+contraction. The correction has norm at most
+\begin{equation}\label{remainder}
+ \frac{|\delta_0|}{\gamma_*(N+1)-\rho}
+ \max_i\frac{|R_i|+p_0|U_i|/(1-p_0)+q_0|V_i|/(1-q_0)
+                         +|(E_*P_N)_i|}{w_i}.
+\end{equation}
+This proves convergence inside the unit disc and absolute convergence
+at the endpoint. Uniqueness identifies the value there with the exact
+transfer. In particular a sufficiently short initial step proves the
+regular series assertion of Section~\ref{planes}.
+The code \code{replay/propagate.hpp} requires pole ratios below $.95$ (denominators above $.05$)
+and a gap greater than $.2$, using degrees 17 at the starting section,
+16 at the wall and 19 for the direct comparison. The upper bound on
+the subtrahend in the gap is inflated. Close subtraction is exact by
+Sterbenz's lemma, and otherwise a single rounding suffices.
+
+\subsection{The second compact recursion}
+The degree-21 verifier uses a different recurrence.
+On an ordinary step set $h_1=\delta/x_0$, $g=Lx_0/N_0$ and generate
+the coefficients of
+\[
+ V=P/(1+h_1 z),\quad T=P/(1+h_1g z),\quad Q=(1+h_1z)P .
+\]
+At the first step use $x_0$ equal to its endpoint, $N_0=n^2$,
+$h_1=1$, $V=0$, $Q=zP$. Put
+\[
+ \ell=Lx_0,\quad m=\ii\kappa(1-c)x_0,\quad r_1=\sqrt\kappa\,x_0,\quad
+ c_1=-\ii\kappa x_0^2,\quad u=2g,\quad b=4\ii r_1 n^2/N_0.
+\]
+The right side before the multiplier is $AV+D P+C Q+B T$.
+Here $B$ is as in \eqref{transfer}. The lower triples of $DP,CP$ are
+\[
+ ((\ell+m)Y,(\ell+m)\Omega-mY,\ell Z_0+r_1\Omega),\qquad
+ c_1(Y,\Omega-Y,0)
+\]
+and their upper triples vanish. Multiply by $h_1/2$ off the axis,
+and use \eqref{initial} at the axis. These formulae follow by writing
+$x=x_0(1+h_1z)$ or $x=x_0z$, respectively.
+
+With $H\ge|h_1|$, $q_0\ge|h_1g|$, require $H<.5$ off the axis,
+$q_0<.98$, and put $e=1+H$ or 1 at the axis. The row bound before
+the multiplier uses
+\[
+ |A|/(1-H)+|D|+e|C|+|B|/(1-q_0)
+\]
+without the first term at the axis. After degree $N$ the additional
+residual beyond its first coefficient is bounded componentwise by
+\[
+ H|A V_N|/(1-H)+q_0|B T_N|/(1-q_0)+H|C P_N|
+\]
+with the same omission. This is \eqref{remainder} in relative step
+coordinates. Both gaps after applying the step multiplier must
+exceed $.25$. All step endpoints in the path parameter are dyadic.
+Ten doublings from the first block and a uniform subdivision on the
+wall side reach the common endpoint.
+
+\subsection{Changes of frame and sign tests}\label{graphs}
+Work in a frame $U$ proposed by numerical orthogonalisation.
+If $\norm{U^*U-I}_\infty\le\delta<1$ in maximum row sum,
+$U^{-1}=(U^*U)^{-1}U^*$. Thus in applying $U^{-1}$ to columns
+we can use $U^*$ and charge $\delta/(1-\delta)$ times the maximum
+entry modulus of the resulting product. This gives an enclosure
+for the transferred old frame in the new one. The test in \code{replay/plane.hpp} requires $\delta<10^{-7}$. Partition that matrix as
+$\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$.
+An incoming graph has lower triple $(G+\Delta)$ times its upper
+triple, with $|\Delta|\le E$ entrywise. For a proposed right inverse
+$J$ define
+\[
+ H=(C+DG)J,\quad K=I-(A+BG)J.
+\]
+Propose $F$ by two substitutions in $F=H+FK$. Its radius may
+be reset to zero since we recompute the entire residual and bound
+\begin{equation}\label{graph}
+ R=|H-F+FK|+|D-FB|E|J|,\qquad Q=|K|+|B|E|J|.
+\end{equation}
+The test in \code{replay/plane.hpp} requires a positive matrix $L$
+with $L>R+LQ$ entrywise. Each row of $L$ gives a contracting weight
+for right multiplication by $Q$. Thus the true denominator times $J$
+is invertible by a Neumann series. Subtracting $F$ from the true
+graph gives an error satisfying $|\Delta_{\rm new}|\le R+
+|\Delta_{\rm new}|Q$, hence $|\Delta_{\rm new}|\le L$ by iteration.
+
+The real matrix products forming $R,Q$ and the last right side use
+only relative padding. The additive norm terms in $R,Q$ are at
+least $10^{-146}$, leaving slack above $10^{-159}$ after the
+rounding count in Section~\ref{arithmetic}. The checked squared lengths bound the entries of $J$ by $2^{513}$.
+Even a loss of $2^{-1074}$ before multiplication by such an entry
+costs less than $10^{-168}$ per term, absorbed by this slack.
+
+The second compact test requires $q=\norm Q_\infty<.95$.
+It starts every error entry at $\norm R_\infty/(1-q)$, which bounds
+$R(I-Q)^{-1}$, then makes eight replacements by upper bounds on
+$R+EQ$. Each replacement preserves enclosure.
+
+At the section in Computation~\ref{start}, substitute the columns of
+the enclosed plane into the form with $D_f=8m_0$. For example the
+coefficient of $W/h$ in $R_b W$ is
+$4\ii(\sqrt\kappa\,t_*)(1+\ii\eta)\gamma/\MM$ at the section.
+All powers of $\kappa$ thus occur in the three bounded parameters
+already given. A numerical Cholesky factor proposes a congruence on
+the three by three Gram matrix. Strict positive diagonal dominance
+after the enclosed congruence proves positivity and at the same time
+shows that the congruence matrix has full rank.
+
+More generally, for Hermitian $H$ let $d_i$ bound the diagonals
+below and $r_{ij}$ the off-diagonal moduli above. The check
+\begin{equation}\label{comparison}
+ x_i>0,\qquad d_i x_i>\sum_{j\ne i} r_{ij} x_j
+\end{equation}
+proves positivity by diagonal congruence with $x$. We use this also
+for the negative of a wall Gram matrix and for the derivative of
+the form. In the latter test the program may first subtract multiples
+of one row from others and the conjugate multiples of the corresponding
+column from the other columns. These unit triangular congruences are
+invertible regardless of the accuracy of the proposed multiples.
+All their operations are enclosed. Iteration to find $x$ is only
+a way of proposing a vector for \eqref{comparison}.
+
+In \code{real_lower()} the
+constant real part minus a padded upper bound on the variation is
+rounded to nearest. The result need not be a lower endpoint.
+For the axisymmetric and regular-plane tests the comparison is
+strict against a representable upper bound. By monotonicity of
+rounding the exact difference then exceeds that bound too. In the
+derivative test a positive difference is divided by the guard
+before weighting. In the wall test the opposite side is multiplied
+by the guard and padded absolutely. This pays for both the rounded
+difference and the multiplication by the positive weight as well
+as the two-term sum. Close subtraction is exact by Sterbenz's lemma,
+and the absolute pad covers subnormal losses in the comparison.
+
+\section{The differentiated form on bounded boxes}\label{charts}
+Differentiate the form along the differential equation first.
+Apply the balancing congruence pointwise, so its factors are not
+differentiated.
+
+\subsection{Generator identities}
+Throughout this section a dot denotes $\theta$. Write $j=\dot{\MM}/\MM$.
+The needed coefficient derivatives are
+\begin{align*}
+ \dot m_c&=2m_c-2\ii\kappa x^2,&
+ \dot N&=\alpha_0 N,&
+ \dot\rho&=\dot m_c/\MM-\rho j,\\
+ \dot R_b&=R_b(2-\alpha_0-j),&
+ \dot S&=-\dot R_b(2-\rho)+R_b\dot\rho,&
+ \dot C&=C(2-j).
+\end{align*}
+Define
+\begin{align*}
+ P&=\beta-xR_b,& Q&=-\beta-xS,&
+ D_{\rm row}&=-2\alpha_0R_b-\dot R_b,& E&=2\alpha_0R_b-\dot S,\\
+ l_0&=2-j,& l_1&=l_0\rho+\dot\rho,&
+ d_0&=l_0+\alpha_0,&d_1&=l_1+\alpha_0(2-\rho).
+\end{align*}
+Also put
+\[
+ H_1=N+xS+C[N(S+\rho R_b)-(Q+\rho P)S],\qquad
+ H_2=\alpha_0-C(E+\rho D_{\rm row}).
+\]
+Substituting \eqref{six} yields
+\begin{align}
+ \dot A&=A_1-\dot R_bW,\qquad \dot B=B_1-\dot S W,\notag\\
+ \dot A_1&=\MM A-\alpha_0 A_1+PB+(PS-NR_b)W+D_{\rm row}\theta W,\notag\\
+ \dot B_1&=\MM B-m_c A+2\alpha_0 A_1+\alpha_0 B_1
+               +QB+(QS-NS)W+E\theta W,\notag\\
+ \dot Z&=T+C(\dot S+\rho\dot R_b)W-C(l_0B+l_1 A),\label{rows}\\
+ \dot T&=H_1W+H_2\theta W-C(Q+\rho P)B-C(d_0B_1+d_1 A_1).\notag
+\end{align}
+For example the coefficient of $W$ of order $\MM$ in $\dot B_1$
+cancels by $\MM S-m_cR_b+2b_c=0$. In $\dot T$ the leading fast
+terms cancel by $C\MM=x$ and $\MM\rho=m_c$.
+In $\dot A_1$ we used $\MM R_b=b_c$.
+
+Let $g=D_f$, $u=1/D_s$ and use the unmixed vector
+\[
+ (f_0/g,g_1/g,f_2/g,g_3/g,z,U),\qquad
+ z=Z/h,\quad U=uT/h .
+\]
+For a column let $Y_0,q$ be the half sums of the two fast pairs,
+$Y_p,q_p$ their half differences. Thus
+$A=gY_0$, $B=gq$, $A_1=g\sqrt{\MM}Y_p$,
+$B_1=g\sqrt{\MM}q_p$. Put
+\begin{equation}\label{inversecol}
+ W_0=W/h=z+(gC/h)(q+\rho Y_0),\quad
+ V_0=u\theta W/h=U+(ugC\sqrt{\MM}/h)(q_p+\rho Y_p).
+\end{equation}
+The six rows in half sums and differences before
+the derivatives of $1/g$ and $u$ are
+\begin{align*}
+ &\sqrt{\MM}Y_p-(h/g)\dot R_b W_0,\qquad
+ \sqrt{\MM}q_p-(h/g)\dot S W_0,\\
+ &\sqrt{\MM}Y_0-(\alpha_0+j/2)Y_p+
+       [Pq+(h/g)((PS-NR_b)W_0+D_{\rm row} V_0/u)]/\sqrt{\MM},\\
+ &\sqrt{\MM}q+2\alpha_0Y_p+(\alpha_0-j/2)q_p\\
+ &\hspace{25mm}+[-m_cY_0+Qq+(h/g)((QS-NS)W_0+E V_0/u)]/\sqrt{\MM},\\
+ &U/u+C(\dot S+\rho\dot R_b)W_0-(gC/h)(l_0 q+l_1Y_0),\\
+ &uH_1W_0+H_2V_0-(ugC/h)[(Q+\rho P)q+\sqrt{\MM}(d_0q_p+d_1Y_p)] .
+\end{align*}
+Indeed $\theta(A_1/\sqrt{\MM})=(\dot A_1-jA_1/2)/\sqrt{\MM}$,
+and similarly for $B_1$. Take sums and differences of the first and
+third, and second and fourth, rows. Include the logarithmic derivative
+of $1/g$ on each fast diagonal and of $u$ on the last diagonal,
+converting all rows to the time derivative specified below. This
+defines the generator $K$ in the unmixed coordinates.
+
+Let $P_0$ be the matrix of the form in these coordinates.
+The prime and $K$ use the same derivative, $(t/m_0)\dd/\dd t$ on
+the first segment and $\dd/\dd t$ on the second. For a positive
+diagonal matrix $D_{\rm bal}$ the test is
+\begin{equation}\label{matrix}
+ D_{\rm bal}^*(P_0'+P_0K+K^*P_0)D_{\rm bal}>0 .
+\end{equation}
+The fast block splits on the pairs $(0,3)$ and $(1,2)$, numbered
+from zero. With $b=-\rho/4$, $A_f=100$, $D_-=-100(1+9f)$ the blocks are
+\[
+ \begin{pmatrix}16A_f+D_-|b|^2&D_-\bar b\\D_-b&D_-\end{pmatrix},
+ \qquad
+ \begin{pmatrix}A_f&A_f b\\ A_f\bar b&16D_-+A_f|b|^2\end{pmatrix}.
+\]
+Thus the differentiated fast block after congruence uses the
+product rule with $h_f b'$ and $-900 h_f f'$ for the two differentiated
+quantities, $h_f$ the square of the common fast congruence entry.
+
+\subsection{First segment}
+Use prime $(t/m_0)\dd/\dd t=(u/2)\theta$, a positive multiple of
+the required derivative. Let $e>0$ be the scale chosen separately in each range. Put $X=1+\ii\eta$, $s=n^2u^2$,
+\[
+ \delta=\sqrt\kappa\,tu,\qquad D_{\rm phase}=\kappa t(1-c-t)u^2,
+ \qquad p=e\delta,\qquad B_0=e^2D_{\rm phase},
+\]
+\[
+ \mu=eu\sqrt{\MM},\qquad
+ \mu^2=e^2H_0+\ii X(B_0-\ii\eta p^2).
+\]
+Take $D_{\rm bal}=\diag(\sqrt e I_4,I_2)$. Then
+$\sqrt{\MM}=\mu/(ue)$, $h=tue/p$, and
+\[
+ gC/h=8peX/\mu^2,\qquad ugC\sqrt{\MM}/h=8pX/\mu .
+\]
+For the other factors in \eqref{rows} use $(t/p)$ times
+$(R_b,S,\dot R_b,\dot S)$ and $(PS,QS,D_{\rm row},E)$.
+
+These expressions extend without dividing by $p$ after substitution.
+For instance $(t/p)R_b=4\ii p X\gamma/\mu^2$,
+$(t/p)PS=\beta(t/p)S-X((t/p)R_b)tS$.
+The remaining slow entries use $u^2H_1,H_2$.
+The logarithmic derivatives of $u$ and $1/g$ are
+$-u(1-s)/2$. Also
+\[
+ H_0'/H_0=u(\alpha_0-2(1-s))/2,\qquad f'=u(1-s)f
+\]
+below saturation, and $f'=0$ above it. In \eqref{firstform} the
+imaginary multiplier of $1/H_0$ before the factor $1.3$ is
+$\tau(u^2-1/49)$ below saturation and zero above. These formulae
+give the entire slow derivative by the product rule.
+
+For $m_0\ge7$ take $e=1/\max(1,\delta,\sqrt{|D_{\rm phase}|})$.
+Then $0<u\le1/7<.143$, $0\le s\le1$ and one of
+$e,p,|B_0|$ equals one. The four boxes have the following free
+parameters in addition to $u,s$, with unsigned variables in $[0,1]$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Fixed&Free\\\midrule
+$e=1$&$p$, $-1\le B_0\le1$\\
+$p=1$&$\sqrt e$, $-1\le B_0\le1$\\
+$B_0=\pm1$&$\sqrt e$, $p$\\\bottomrule
+\end{tabular}
+\end{center}
+Below $m_0=7$ we need only cover $v_a\ge28$. Take $e=m_0/v_a$
+and use $u\in[1/7,1/n]$, $\sqrt{28/v_a}\in[0,1]$.
+Then $p=\sqrt\kappa\,t/v_a$ and
+$B_0=\kappa t(1-c)/v_a^2-p^2$. Either $p=1$ with
+$-2\le B_0\le0$, or $B_0=\pm1-p^2$ with $0\le p\le1$.
+There are three boxes for each $1\le n\le6$ and three more at the
+smaller join, where $n=1$ and $u\ge2/\sqrt7>.7559$. This gives
+$4+3\cdot7=25$ first-segment boxes. In \code{chartlist()} in
+\code{replay/derivative.cpp}, \code{H,K,B} fix $e=1,p=1,|B_0|=1$
+respectively. Loop index 7 in the low orders denotes the smaller
+path at $n=1$ (part \code{d}).
+
+\subsection{Second segment}
+Use prime $\dd/\dd t=\varphi\theta$ on the state, $\varphi=d/(2x)$.
+A segment of positive length has $0<v\le h_0=1/128$ throughout
+the comparison. Put $\mu=yv\sqrt{\MM}$ and
+\[
+ w=y/a,\quad \xi=ky,\quad u=1/k,\quad p=\xi v,\quad
+ \mu^2=(yv)^2\MM=p^2H+\ii x\big(wd-\operatorname{sgn}(c)(1-w)\big).
+\]
+Then $h=yv\sqrt a$. With $j_1=J/\sqrt a$, $a_1=x/\mu^2$,
+$a_2=x/\mu$, the two increments in \eqref{inversecol} are
+\[
+ W_f=W_0-z=pj_1a_1(q+\rho Y_0),\qquad
+ U_f=V_0-U=j_1a_2(q_p+\rho Y_p).
+\]
+Use fast congruence $\sqrt{yv}$ and the finite combinations
+\[
+ yR_b,\ yS,\ y^2\dot R_b,\ y^2\dot S,\quad
+ y^2(PS,QS,D_{\rm row},E),\quad y(l_0,l_1,d_0,d_1).
+\]
+For example $yR_b=4\ii w x\gamma/\mu^2$.
+The logarithmic derivative of the fast normalisation, after its
+diagonal congruence, is $-yv J'/J$. For the slow rows set
+\[
+ Z_{\rm row}=C(\dot S+\rho\dot R_b),\quad
+ L_b=H[1+C(S+\rho R_b)],\qquad L_1=y[xS-C(Q+\rho P)S].
+\]
+Then $yuH_1=\xi L_b+uL_1$ and before the factor $\varphi$ the rows
+take the form
+\begin{align*}
+ \theta z&=Z_{\rm row}z+kU+Z_F,\\
+ y\theta U&=(\xi L_b+uL_1)z+yH_2U+U_F,\\
+ Z_F&=Z_{\rm row}W_f-kv j_1a_1 y(l_0q+l_1Y_0),\\
+ U_F&=(\xi L_b+uL_1)W_f+yH_2U_f
+       -yv j_1a_1 y(Q+\rho P)q-j_1a_2 y(d_0q_p+d_1Y_p).
+\end{align*}
+In these expressions the slow rows of $P_0K$ can be formed directly.
+For example if the slow triple is $(P_s,O,U_s)$ and slow congruence
+entries are $y,K_u$, its two fast-column contributions are
+\[
+ \varphi\sqrt{yv}\,[yP_s Z_F+O U_F],\qquad
+ \varphi K_u\sqrt{v/y}\,[\bar O y Z_F+U_s U_F].
+\]
+This keeps $yP_s$ bounded at small $y$.
+
+For differentiating \eqref{secondform} put $g_0=-(1-s_0)d/H$,
+$R_0=H^{-1/2}$, $B=u^2/(\sqrt G H)$. Then
+\[
+ R_0'=g_0R_0/2,\quad B'=B(g_0-(1-s_0)/(2G)),\quad
+ v'=(1+w/2)v/y .
+\]
+Below saturation $f'=k^2(1-s_0)/49$, otherwise $f'=0$.
+Thus $o'=1.3[R_0'+3.3\ii(y(1-f)B'-(1-f+yf')B)]$.
+For the last diagonal differentiate
+$-.75 f(.35+1.3y)|R_0|^2$ and add $.75v'$.
+The first diagonal contributes $-.75f'+6.5u^2/y^2$ before the
+$k\ge100$ correction. For \eqref{smallform} use
+$y B_c'=-2B_c(1-B_c)$ and $z_1'=1/y_0$ in the Bernstein products.
+The derivatives of the three entries are
+$(F+yF')/y^2,O',E'+.75v'$, with
+$(yuC_3)'=u(yC_3'-C_3)$.
+In \code{contour/low/metric.hpp}, \code{dF,dO} include a factor
+$y$ in the time derivatives, whereas the last diagonal derivative
+includes $-.015/(5/8)=-.024$.
+
+\subsection{The 58 boxes on the second segment}
+For $k\le100$ there are eight choices of frequency range.
+One is the smaller join $1\le k\le\sqrt3$, $n=1$.
+For $k^2G\le49$ at the ordinary join use $n=1,\ldots,6$ and
+\[
+ \max(n,\sqrt3)\le k\le\sqrt{98-n^2},\qquad
+ k^2\le n^2+(49-n^2)/(1-y).
+\]
+These follow from $k^2G=n^2+(1-y)(k^2-n^2)$.
+For $k^2G\ge49$ take $7\le k\le100$ with free $s_0\in[0,1]$.
+This includes $n=7,L=0$ with $f'=0$. At a crossing use the branch on each side.
+In each range use both signs, $0\le w\le1$, and the following three
+parameterisations. The columns $B,C$ give the two varying inputs,
+in $[0,1]$ except that $y\le y_0$ in the first row. The last two
+columns specify the slow congruence $\diag(y,K_u)$ and the factor
+used in its products.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Range&$B$&$C$&$K_u$&$K_u\sqrt{v/y}$\\\midrule
+$\xi\ge h_0$&$y$&$\sqrt{v/h_0}$&$\sqrt u$&$C\sqrt{h_0/\xi}$\\
+$v\le\xi\le h_0$&$\xi/h_0$&$\sqrt{v/\xi}$&$\sqrt u$&$C$\\
+$\xi\le v$&$v/h_0$&$\sqrt{\xi/v}$&$C\sqrt u$&1\\\bottomrule
+\end{tabular}
+\end{center}
+These are rows \code{F,R,Z}. The ordinary ranges give
+$7\cdot2\cdot3=42$ boxes and the smaller range gives six.
+On \code{F} intersect with $ky\ge h_0$ and $w\ge y/(y+3)$.
+For fixed ordinary orders use the upper endpoint for $y$ in the
+upper bound on $k^2$ above ($h_0/k_-$ suffices on the last two
+rows, with $k_-$ the lower bound for $k$). Enlarge all endpoints
+outwards, using $1.73205<\sqrt3<1.732051$.
+
+For $k\ge100$ we have $f=1$. Set
+\[
+ D_u=\max(\xi,v),\qquad D_z=\max(D_u,u/\xi),\qquad
+ a_i=\sqrt{\xi/D_i},\quad c_i=\sqrt{v/D_i},\quad
+ b_z=\sqrt{u/(\xi D_z)} .
+\]
+Use slow congruence entries $\sqrt{y/D_z},\sqrt{y/D_u}$.
+All $a_i,c_i,b_z$ lie in $[0,1]$. Products can be evaluated using
+$\xi c_i=\sqrt p\,a_i$, $y/D_i=u a_i^2$ and
+$u^2/(yD_z)=b_z^2$. For instance the derivative of the correction
+in \eqref{secondform} after congruence is
+\[
+ -8(1/128-v)u a_z^2+4(1-2y)(1+w/2)c_z^2 .
+\]
+The five rows below for each speed sign finish the cover.
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+Range&$A$&$B$&$C$\\\midrule
+$\xi\ge1$&$y$&$1/\xi$&$\sqrt p$\\
+$\xi\le1,\ D_u=D_z=\xi$&$\sqrt\xi$&$b_z$&$c_u$\\
+$\xi\le1,\ D_u=\xi,\ D_z=u/\xi$&$\sqrt u$&$a_z$&$c_u$\\
+$D_u=D_z=v$&$v$&$b_z$&$a_u$\\
+$D_u=v,\ D_z=u/\xi$&$v$&$c_z$&$a_u$\\\bottomrule
+\end{tabular}
+\end{center}
+The rows \code{X,T,R,Z,Q} split at $\xi=1$, then according to
+the maxima $D_u,D_z$. Retain $u\le.01$, $v\le h_0$. The ten boxes
+include $k=100$, where the corrected formula applies.
+In the first row $u=AB\le.01$, $v=BC^2\le h_0$ and
+$p^3=k^3vw/\kappa$, so $\sqrt p\le\sqrt{1.89/128^{1/3}}<.62$.
+In rows two and three $\xi=A^2,AB$, respectively, $v=\xi C^2$,
+and $\sqrt u=B\xi$ in row two. In the last two rows $\xi=AC^2$.
+In row four $\sqrt u=ACB$. In row five $a_z=BC$ and $\sqrt u$
+may be kept independent in $[0,.1]$. Together with $0\le w\le1$,
+$y\le y_0$ and the unit intervals for the ratios these bounds cover
+every physical point. At added boundary points only the finite
+expressions are tested. Every physical congruence has positive entries.
+
+\subsection{Checks on the matrices}
+The exact check \code{contour/identities.py} compares transformed
+generator rows after the cancellations in \eqref{rows}. It treats
+scalar coefficients and specified derivatives as indeterminates, uses
+$\MM=(\sqrt{\MM})^2$, $m_c=\rho\MM$ and $N=H/u^2$ ($H_0/u^2$ on
+the first segment), and compares Laurent polynomials. It uses the
+row expressions in \code{outer/axis.hpp}, \code{core/core.hpp},
+\code{joint/ray.hpp}, \code{joint/wide.hpp} and \code{low/make.py}
+under \code{contour/}. A formal fast column has four independent
+entries. The second-segment comparisons include multiplication of
+the slow rows by a formal Hermitian block. There are 12 identities
+for each first-segment implementation and 18 for each second-segment
+implementation. Three controls reverse the sign of the $-R_b H_0$
+term on the first segment, insert a factor $y$ and substitute
+$a_z$ for $b_z$. See \code{contour/identities.log}. The derivation
+from \eqref{six}, substitutions for parameters and scales, derivatives
+of weights and of the mixed fast block, and coverage are hand
+calculations. The 78 identities do not test the full derivative.
+
+The interval test uses the constants of Section~\ref{arithmetic}.
+Subdivisions share endpoints. Besides the range constraints above,
+the program uses $|c|=y(1-w)/w\le3$, taking 3 as the upper bound
+when the lower $w$ is zero. The ratio $(y+|c|)/(y_0+|c|)$ increases
+in both arguments. Endpoint bounds are enlarged outwards by the
+positive arithmetic allowance of Section~\ref{arithmetic}.
+For a real nonnegative square root one may always enclose its range
+by endpoint bounds. The test applies
+\eqref{comparison} to \eqref{matrix}, first directly and then if
+needed after the invertible shears of Section~\ref{graphs}. Its two
+controls reverse a fast sign and the slow cross term.
+The returns from \code{replay/derivative.log} are as follows.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Portion&Initial boxes&Positive&Excluded\\\midrule
+First, $m_0\ge7$&4&812&0\\
+First, $m_0\le7$, ordinary join&18&1154&0\\
+First, $m_0\le7$, smaller join&3&191&0\\
+Second, ordinary join to $k=100$&42&37139&230\\
+Second, smaller join&6&18916&12\\
+Second, $k\ge100$&10&2407&214\\\midrule
+Total&83&60619&456\\\bottomrule
+\end{tabular}
+\end{center}
+This proves Computation~\ref{monotone}.
+
+\section{The wall test at the moving match}\label{wall}
+To avoid division by small $y$ or $1/k$, restrict each box and
+bound the form from above before restricting it to the wall plane.
+
+\subsection{Restrictions on the boxes}
+In the boxes of Section~\ref{separate} impose
+\begin{align*}
+ w&\ge y/(3+y),& w&\ge10000y^3/\lambda^2,&
+ y&\le(\lambda^2 w/10000)^{1/3},\\
+ \lambda&\ge100y\sqrt{y/w},& \xi&\le1.89(\lambda^2w)^{1/3}.
+\end{align*}
+These follow from $|c|\le3$, $\kappa y^3=\lambda^2w$,
+$\kappa\ge10000$ and the bound on $k$. On the ordinary join also
+use $\xi\ge\max(n,\sqrt3)y$ and $s_0\ge y^2/\xi^2$, taking $n=1$
+in the lower bound if the order is free. Only positive $w,y,\xi$
+are required. All restrictions use outward endpoints, with cube
+roots checked by cubing. Empty intersections may be discarded.
+Each digit of a subdivision tree selects a coordinate for bisection.
+The two children share an endpoint. Both terminal symbols require
+the same test, and any further subdivision covers the restricted box.
+
+Write subscripts $-,+$ for bounds, taking $c_-,c_+$ to bound $|c|$
+here. Use $|c|=y(1-w)/w$, with upper bound 3 when $w_-=0$.
+On the smaller path take $k_\pm$ directly from the interval for $k$.
+On the ordinary path put $k_-=\max(\sqrt3,\xi_-/y_+)$ and
+$k_+=\xi_+/y_-$. On both paths set $f_\pm=\min(1,G_\pm k_\pm^2/49)$.
+If $y_-=0$, read $k_+=\infty$. In this case the program uses
+$10^{20}$ in three comparisons. This gives $f_+=1$ since $G_+\ge1/2$,
+and hence a zero lower bound on the rotation in \eqref{secondform}.
+The remaining comparison $k_->k_+$ cannot reject a box. Indeed the
+tree depth is at most 38 and at most 14 further bisections are allowed.
+After $j$ bisections on a ray, $w_+,\xi_+\ge2^{-j}$ and
+$y_+\ge2^{-j-2}$. Initially these hold, and bisection costs at most
+a factor two. The upper restrictions preserve the bounds since at
+$\lambda=128$ both cube root bounds are at least $w_+$ and
+$\xi_+/\sqrt3\ge\xi_+/2$. Thus $k_-<50\cdot2^{54}<10^{20}$
+even with rounding.
+
+\subsection{An upper form}
+After the wall transfer in Section~\ref{series}, use
+$\chi^2\MM,\chi^2m_c,\chi^2(R_b,S)$ with $W/\chi^2$ and the
+scaled derivatives. In the slow coordinates put
+\[
+ z_{\rm w}=Z/(\lambda\chi^2),\qquad U_{\rm w}=T/\chi .
+\]
+Then $Z/h=yz_{\rm w}/\sqrt a$ and $T/(kh)=U_{\rm w}/(k\sqrt a)$. Multiplication
+of $\mathcal Q$ by $k^2a$ changes the slow triple to
+$(\xi^2p,\xi o,q)$ and the common fast coefficient to
+$100a_0/(G b(y))$, where $b(y)=(.4+7.6(y/y_0)^{3/2})^2$.
+Thus put
+\[
+ C_-=\frac{100(y_0+c_-)}{G_+b(y_+)},\qquad
+ C_+=\frac{100(y_0+c_+)}{G_-b(y_-)} .
+\]
+Use $C_+$ on the positive fast pair and $-(1+9f_-)C_-$ on the
+negative pair, retaining the factors 16 and 1.
+
+For both joins bound the last correction $.75(v-v_J)$ above by
+\[
+ \frac{.75}{\lambda_-}
+ \left(1-\frac{y_-}{y_0}\sqrt{\frac{y_-+c_-}{y_0+c_-}}\right)
+\]
+since the subtracted quantity increases with $y$ and $|c|$.
+On the ordinary join bound the rest of the $U_{\rm w}$ diagonal by
+$-.75 f_-(.35+1.3y_-)/|H|_+$. The extra term for $k\ge100$
+vanishes. The $z_{\rm w}$ diagonal is at most $-.75 f_-\xi_-^2$ plus
+an upper bound on $6.5y(1-2y)$. For $\xi_+<2$ use
+$6.5(1-2y_-)\xi/k_-$, retaining $\xi$ as a variable.
+Otherwise use $6.5\min(1/8,y_+(1-2y_-))$. Enclose the complex
+off-diagonal using both endpoints of $3.3y(1-f)/(k^2\sqrt G)$.
+On the smaller join use $k\xi F,\xi O,E$ before the common
+correction, since $\xi^2/y=k\xi$. The argument $B_c$ is
+$w^2/(w^2+(1-w)^2)$, regular at both ends.
+
+For rounding, $1-w_\pm$, $1-f_\pm$ and (on the ordinary path)
+$1-2y_-$ are exact by Sterbenz when the subtrahend is at least
+$1/2$. Otherwise there is no severe cancellation. Inflate the
+positive coefficient and reduce the magnitude of the negative one
+by the guard. In the last correction divide the subtracted product
+by the guard before subtracting from one, then inflate the result.
+For an interval $[l,h]$ the extra $10^{-14}(|l|+|h|)$ in
+\code{region} covers midpoint rounding even for a narrow interval.
+
+These substitutions only increase the diagonal entries at each
+physical point. The graph test of Section~\ref{graphs} represents
+$(f_0,f_1,z_{\rm w})$ over $(f_2,f_3,U_{\rm w})$. Denote its rows by $R_1,R_2,R_3$,
+put $e=(0,0,1)$ and write the resulting slow triple as $(z_0,o_0,u_0)$.
+The upper form on the graph has matrix
+\begin{align*}
+ &-(1+9f_-)C_-\diag(16,1,0)+C_+(16R_1^*R_1+R_2^*R_2)\\
+ &\hspace{18mm}{}+z_0R_3^*R_3+o_0R_3^*e+\bar o_0e^*R_3+u_0e^*e .
+\end{align*}
+The program \code{replay/wall.cpp} applies \eqref{comparison} to
+its negative. Restriction preserves the ordering of Hermitian forms,
+so the strict sign proves the assertion on the wall plane.
+Both controls use the same ordinary positive ray point on every
+root, setting $C_-=-C_+$ or the last slow diagonal to $10000$.
+
+\section{Formal verification}\label{formal}
+The Lean 4 theorem \code{Pipeflow.linearStability} in \code{Main.lean}
+has conclusion \code{Pipeflow.LinearStability}. It takes 22 analytic hypotheses
+formulated from the cited results and six mathematical consequences
+of seven computer-assisted tests. The deductions from the cited
+formulations and the finite records to these hypotheses are external
+to Lean.
+
+For each $R>0$ the conclusion asserts that every modal set of real
+parts has a greatest element $m$, that $M$ is the least upper bound
+of these maxima and that $M<0$. It then gives one $C\ge1$ for the
+line and every positive period, existence and uniqueness for every
+datum in $\HH$, and the bound of Theorem~\ref{main} at every $t\ge0$.
+The greatest-element assertion in particular requires a nonzero
+eigenvelocity in each fibre.
+
+In \code{Statement.lean} the circular components $u_x\pm\ii u_y$
+have orders $n\pm1$. Weak first derivatives of the velocity test its
+zero extension. Second velocity derivatives and pressure derivatives
+use interior tests.
+This gives precisely the domain in \eqref{mode}. In the pipe the
+tests are periodic across the ends of a cell. Orthogonality to
+$H^1$ gradients defines $\HH$, and testing against $\HH$ gives
+the projected equation. The continuous solution satisfies
+\[
+ \left(\int_0^t u(s)\dd s,\ u(t)-u(0)\right)
+       \in\operatorname{graph}(\LL_R).
+\]
+This is the integrated characterisation of the same semigroup orbit.
+Analyticity of the semigroup is not a separate conclusion in Lean.
+
+For modal nonemptiness the Stokes
+inverse on a nonzero sector is Hilbert--Schmidt. Completeness of
+the chains of the perturbed pencil supplies an eigenvector in place
+of the counting argument. For decay the formal proof bounds the
+resolvent on a half-plane and applies the Hilbert space stability
+criterion to a shifted direct sum over pipes. This gives the common
+constant without a separate choice for each period.
+
+\subsection*{Analytic hypotheses}
+We give the argument names in \code{Main.lean}. For real equations
+apply the results to real and imaginary parts componentwise.
+A regular defining function gives boundary charts by the implicit
+function theorem. Compact boundary admits a finite cover, hence
+only finitely many components on a bounded open set. For density
+and zero extension on unbounded sets, first cut off at infinity,
+then localise in finitely many charts. First derivatives of the zero extension impose zero trace
+on the function alone.
+\par\smallskip\noindent\code{maurin} On a bounded domain with the cone property in dimension below four, a bounded linear map from a Hilbert space into $H^2$ is Hilbert--Schmidt into $L^2$. The balls and joining segments give a uniform cone. The finitely many weak derivative bounds give a bounded lift into $H^2$. Composition with the embedding gives compactness and square summability on every orthonormal sequence. One may restrict to the separable closed span of the adjoint range since the map vanishes on its orthogonal complement. {\small Adams and Fournier, Sobolev Spaces, 2nd ed., Thm. 6.61, and Reed and Simon, Methods of Modern Mathematical Physics I, VI.22(a,e).}
+\par\smallskip\noindent\code{keldysh} Completeness of the chains of $I-T-zH$ on a separable Hilbert space for compact $T$ and compact injective self-adjoint $H$ of finite order. The singular values of $H$ are the eigenvalue moduli with multiplicity. A summable positive power can be rounded up to an integer since only finitely many values exceed one. {\small Gohberg and Kre\u\i n, Introduction to the Theory of Linear Nonselfadjoint Operators in Hilbert Space, Russian ed., 1965, V \S\,8, Thm. 8.2.}
+\par\smallskip\noindent\code{hcount} A compact operator on a complex Banach space has countable spectrum. Use annuli bounded away from zero, then add zero. {\small Rudin, Functional Analysis, 2nd ed., Thm. 4.25(c).}
+\par\smallskip\noindent\code{rellich} Compactness in $L^2$ of bounded $H^1$ sets on bounded regular domains. Take the closure of the bounded image in $L^2$. {\small Brezis, Functional Analysis, Sobolev Spaces and Partial Differential Equations, Thm. 9.16.}
+\par\smallskip\noindent\code{density} Approximation in $H^1$ on a $C^1$ open set by restrictions of smooth functions of compact support. {\small Brezis, Cor. 9.8.}
+\par\smallskip\noindent\code{brezis} The zero extension characterises $H^1_0$ on $C^1$ open sets. {\small Brezis, Prop. 9.18.}
+\par\smallskip\noindent\code{hs} Unique Dirichlet Stokes solution with $H^2$ velocity and mean-zero $H^1$ pressure for $L^2$ forcing and mean-zero $H^1$ divergence on a bounded connected $C^{1,1}$ domain. Combine weak solvability and regularity, normalise pressure by connectedness and negate the usual forcing for $\lap u-\grad p=f$. {\small Boyer and Fabrie, Mathematical Tools for the Study of the Incompressible Navier--Stokes Equations and Related Models, IV.5.2 and IV.5.8.}
+\par\smallskip\noindent\code{hp} Unique $H^2$ solution of the Dirichlet Poisson problem for $L^2$ data on the same domains. Use $\lap u=-f$ and the zero trace criterion. {\small Gilbarg and Trudinger, Elliptic Partial Differential Equations of Second Order, Thm. 9.15.}
+\par\smallskip\noindent\code{evans} Global higher regularity for the uniformly elliptic Dirichlet problem in divergence form. The skew part of the principal array contracts to zero against second derivatives. Move its coefficient derivatives times first derivatives to the right. Given $H^{j+1}$ regularity they lie in $H^j$ for $0\le j\le m$ by the $C^{m+1}$ coefficient bounds. Apply the symmetric result successively to reach $H^{m+2}$. {\small Evans, Partial Differential Equations, 2nd ed., \S\,6.3.2, Thm. 5.}
+\par\smallskip\noindent\code{temam} Higher regularity of velocity and pressure for stationary Stokes with prescribed divergence and boundary data. For $d\ge2$, $m\ge1$, $1<q<\infty$ and positive viscosity subtract the $W^{m+2,q}$ lift. Forcing of order $m$ and divergence of order $m+1$ give velocity and pressure of orders $m+2,m+1$. The given weak solution ensures compatibility on each component. Pressure constants do not affect regularity. {\small Temam, Navier--Stokes Equations, 1977, I \S\,2.5, Prop. 2.2.}
+\par\smallskip\noindent\code{stein} Simultaneous extension for all integer Sobolev orders on a bounded $C^1$ domain. One extension works for every order including zero and every $1\le q\le\infty$. {\small Stein, Singular Integrals and Differentiability Properties of Functions, VI \S\,3, Thm. 5.}
+\par\smallskip\noindent\code{sobolev} Whole-space Sobolev embedding into continuously differentiable functions of order $j$ when the excess order times the integrability exponent exceeds the dimension. Only a $C^j$ representative is required, with finite exponent $q\ge1$. {\small Adams and Fournier, Thm. 4.12 I A.}
+\par\smallskip\noindent\code{whitney} A smooth even real function is a smooth function of the square. The even Taylor expansion gives smoothness at zero in the squared variable. Extend the resulting half-line function smoothly to $\R$. {\small Golubitsky and Guillemin, Stable Mappings and Their Singularities, IV \S\,3, Example A.}
+\par\smallskip\noindent\code{hCC} A residue eigenvector without positive-integer resonance gives an analytic Frobenius factor. The divisors $(\mu+k)I-B(\tau)$ are invertible for $k\ge1$. On either real side $|t-\tau|^\mu$ has logarithmic derivative $\mu/(t-\tau)$. {\small Coddington and Carlson, Linear Ordinary Differential Equations, Thm. 6.1.}
+\par\smallskip\noindent\code{hTeschl} An analytic inhomogeneous linear system has a unique solution for given initial data on a simply connected complex domain. Adjoin a constant coordinate and continue along paths by local uniqueness. {\small Teschl, Ordinary Differential Equations and Dynamical Systems, Thm. 4.7.}
+\par\smallskip\noindent\code{sohr} Helmholtz decomposition with locally square-integrable potentials and the nonnegative self-adjoint Dirichlet Stokes operator with $H^2$ domain inclusion on uniform $C^2$ domains. The proper connected domain may be unbounded. The operator acts by projected $-\lap$ in the solenoidal space and its domain lies in the $H^1$ closure of solenoidal tests. {\small Sohr, The Navier--Stokes Equations, II.2.5.1 and III.2.1.1(a,d).}
+\par\smallskip\noindent\code{taylorI} Support characterisation of $H^1_0$ on smooth compact domains, in periodic coordinates. Localise on the quotient in finitely many charts, including charts across the cell seam. {\small Taylor, Partial Differential Equations I, 2nd ed., Ch. 4 \S\,5 (5.1).}
+\par\smallskip\noindent\code{taylorIII} On such flat quotients the nonnegative self-adjoint Stokes operator acts by the projected negative Laplacian on a domain contained in $H^2$ and in the $H^1$ closure of solenoidal tests. Use no slip and solenoidal density on the quotient. The flat metric removes the curvature terms. {\small Taylor, Partial Differential Equations III, 2nd ed., Ch. 17 \S\,5, Lemma 5.1, Prop. 5.2 and (5.14).}
+\par\smallskip\noindent\code{hRange} For a dissipative operator, surjectivity at one positive shift gives the whole positive resolvent ray. The inverse bound $1/r$ propagates surjectivity by the Neumann series without assuming density. {\small Engel and Nagel, One-Parameter Semigroups for Linear Evolution Equations, II.3.14(ii).}
+\par\smallskip\noindent\code{hGen} Generation with $\norm{T(t)}\le e^{ct}$ is equivalent to the real or complex resolvent criterion for a closed densely defined operator. Shift by $c$ for the contraction criterion. The derivative at zero is from the right and the resolvent bounds are $1/(r-c)$ and $1/(\re z-c)$. {\small Engel and Nagel, II.3.6.}
+\par\smallskip\noindent\code{hOrbit} Continuous integrated solutions are precisely semigroup orbits. At zero the graph is single-valued, so the initial value is forced. {\small Engel and Nagel, II.6.3--4.}
+\par\smallskip\noindent\code{hGP} Exponential stability on a Hilbert space is equivalent to a uniformly bounded resolvent on the open right half-plane. Onto shifts and a common lower norm bound give the inverse bound. No prior bound on the semigroup is required. {\small Engel and Nagel, V.1.11.}
+
+\subsection*{Consequences of the finite tests}
+Paths below start in \code{certificates/}. The hypotheses give the
+following consequences of the tests, with their parameter ranges as
+in the indicated computations.
+\par\smallskip\noindent\code{hcheck} (2.1, \S\,9) For orders 1 to 10 on the two prescribed intervals, each column has four summable series and the wall determinant is nonzero. \code{energy/}.
+\par\smallskip\noindent\code{hsign} (3.1, \S\,10) The three product inequalities hold on both terminal faces for each sign, with positive interval length. \code{notes/n0-real/}, \code{notes/replay/}.
+\par\smallskip\noindent\code{hboxes} (6.1--6.2, \S\,11) The same 37,554 boxes cover the admissible triples and separate the two trace spaces at the comparison point. \code{notes/wall-scalar/}, \code{notes/compact-plane/}.
+\par\smallskip\noindent\code{hstart} (7.1, \S\,11) The first form is positive on nonzero regular traces at the physical points of the 27 entry faces. \code{notes/contour/}, \code{notes/replay/}.
+\par\smallskip\noindent\code{hderiv} (7.2, \S\,12) The Hermitian tests on states and derivatives satisfying the six equations are positive on each active side for nonzero states. \code{notes/contour/}, \code{notes/replay/}.
+\par\smallskip\noindent\code{hwall} (7.3, \S\,13) The second form is negative on nonzero wall traces at the cap or ray match. \code{notes/contour/}, \code{notes/replay/}.
+
+In \eqref{nr} the formal proof uses the lower bound $5.78$ for
+$j_0^2$. For the energy test, moments force the determinant to
+vanish at an eigenvalue. The tail majorant in Section~\ref{energyproof}
+gives summability independently of the determinant test.
+At the common edge in Computation~\ref{zero} the cap bound $3/5$
+suffices. For $n\ge1$ the radial class in the compact test gives
+Dirichlet fields on the disc. Vanishing to order $n$ makes the
+angular and radial energy integrable at zero, and the wall value
+vanishes. The first Bessel mode belongs to this class, so its
+Rayleigh infimum is $j_n^2$. Separation holds throughout the same
+closed boxes, including $l=0$ where present. The scaled entry faces
+require no lower bound on $\kappa$. In the separating form
+Lean uses $T/h$ as the second slow coordinate, absorbing
+$1/D_s$ into the off-diagonal and $1/D_s^2$ into the last diagonal.
+It differentiates the form and applies the matrix signs only on
+sides traversed for positive length.
+
+\newpage
+\subsection*{Proof index}
+We omit the namespace \code{Pipeflow} and the extension \code{.lean}.
+Files are in \code{lean/Pipeflow/}. Numbers refer to sections or numbered
+results. The last six names are hypotheses of the final theorem.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Name & File \\\midrule
+1.1 Statement & \code{LinearStability} & \code{Statement} \\
+1.1 Conditional theorem & \code{linearStability} & \code{Main} \\
+2 Modal nonemptiness & \code{sectorExistence} & \code{SectorStokes} \\
+2 Closedness and persistence & \code{modalGraphsAll} & \code{ModalGraph} \\
+2 Regular radial fields & \code{regularCartesian} & \code{RegularCartesian} \\
+2 Numerical range & \code{radialRange} & \code{RadialEnergy} \\
+2 Zero axial frequency & \code{radialZero} & \code{RadialEnergy} \\
+2 Energy margin & \code{energyMargin} & \code{EnergyMargin} \\
+2 First crossing & \code{firstNeutral} & \code{Crossing} \\
+3 Interior estimate & \code{zeroInterior} & \code{ZeroInterior} \\
+3 Last interval & \code{terminalBound} & \code{ZeroTerminal} \\
+3 Axisymmetric exclusion & \code{axisExclusion} & \code{AxisExclusion} \\
+3 Integral sign argument & \code{zeroLastTest} & \code{ZeroTest} \\
+4 Neutral wave equations & \code{reduceWave} & \code{WaveReduction} \\
+4 Integral inequalities & \code{wavePairings} & \code{WavePairings} \\
+4 Frequency bound & \code{frequencyWidth} & \code{FrequencyWidth} \\
+4 Speed bound & \code{speedBound} & \code{SpeedBound} \\
+5 Regular germ & \code{sixGerm} & \code{SixGerm} \\
+5 Analytic continuation & \code{globalSix} & \code{GlobalSix} \\
+6 Trivial intersection test & \code{compactMatch} & \code{CompactMatch} \\
+6 Regular and wall traces & \code{matchTrace} & \code{CompactMatch} \\
+7 Agreement at the join & \code{Contour.agreement} & \code{ContourSepJoin} \\
+7 Choice of match & \code{Contour.matching} & \code{ContourSepThreshold} \\
+7 Separation & \code{contourSeparation} & \code{ContourSeparation} \\
+7 Exclusion of neutral waves & \code{excludeNeutral} & \code{Neutral} \\
+7 Derivative tests & \code{Contour.positiveRates} & \code{ContourRateTest} \\
+7 Strict modal negativity & \code{negativeOfNoNeutral} & \code{SpectralReduction} \\
+8 Small axial frequency & \code{radialSmall} & \code{RadialEnergy} \\
+8 Maxima and spectral gap & \code{uniformSpectralEdge} & \code{SpectralReduction} \\
+8 Half-plane bound & \code{halfPlaneModes} & \code{DecayJoinModes} \\
+8 Stokes problem & \code{pipeStokes} & \code{PipeStokes} \\
+8 Fourier decomposition & \code{fourierPipe} & \code{FourierPipe} \\
+8 Common decay estimate & \code{decayUniform} & \code{DecayUniform} \\
+8 Uniformity in frequency & \code{uniformResolvent} & \code{UniformResolvent} \\
+9 Necessary determinant & \code{EnergyMargin.determinant} & \code{EnergyMarginDet} \\
+2.1 Wall determinant & \code{hcheck} & \code{Main} \\
+3.1 Product signs & \code{hsign} & \code{Main} \\
+6.1, 6.2 Cover and traces & \code{hboxes} & \code{Main} \\
+7.1 Entry sign & \code{hstart} & \code{Main} \\
+7.2 Matrix signs & \code{hderiv} & \code{Main} \\
+7.3 Wall sign & \code{hwall} & \code{Main} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{asen} P.-O. {\AA}s\'en and G. Kreiss,
+Resolvent bounds for pipe Poiseuille flow,
+\emph{J. Fluid Mech.} \textbf{568} (2006), 451--471.
+\bibitem{avila} K. Avila, D. Moxey, A. de Lozar, M. Avila, D. Barkley
+and B. Hof, The onset of turbulence in pipe flow,
+\emph{Science} \textbf{333} (2011), 192--196.
+\bibitem{song} K. Chen and B. Song, Linear stability of slip pipe flow,
+\href{https://arxiv.org/abs/2004.11524}{arXiv:2004.11524} (2020).
+\bibitem{chen} Q. Chen, D. Wei and Z. Zhang,
+Linear stability of pipe Poiseuille flow at high Reynolds number regime,
+\emph{Comm. Pure Appl. Math.} \textbf{76} (2023), 1868--1964,
+\href{https://arxiv.org/abs/1910.14245}{arXiv:1910.14245}.
+\bibitem{davey} A. Davey and P. G. Drazin,
+The stability of Poiseuille flow in a pipe,
+\emph{J. Fluid Mech.} \textbf{36} (1969), 209--218.
+\bibitem{duran} R. G. Dur\'an, An elementary proof of the continuity
+from $L^2_0(\Omega)$ to $H^1_0(\Omega)^n$ of Bogovskii's right inverse
+of the divergence, \href{https://arxiv.org/abs/1103.3718}{arXiv:1103.3718} (2011).
+\bibitem{engel} K.-J. Engel and R. Nagel,
+\emph{One-Parameter Semigroups for Linear Evolution Equations},
+Springer, 2000.
+\bibitem{girault} V. Girault and P.-A. Raviart,
+\emph{Finite Element Approximation of the Navier--Stokes Equations},
+Lecture Notes in Math. 749, Springer, 1979.
+\bibitem{herron91} I. H. Herron, Observations on the role of vorticity
+in the stability theory of wall bounded flows,
+\emph{Stud. Appl. Math.} \textbf{85} (1991), 269--286.
+\bibitem{herron18} I. H. Herron, A unified solution of several classical
+hydrodynamic stability problems, \emph{Quart. Appl. Math.}
+\textbf{76} (2018), 1--17.
+\bibitem{joseph} D. D. Joseph and S. Carmi, Stability of Poiseuille flow
+in pipes, annuli, and channels, \emph{Quart. Appl. Math.}
+\textbf{26} (1969), 575--599.
+\bibitem{lam} F. Lam, Short-time evolution of pipe Poiseuille flow,
+\href{https://arxiv.org/abs/1411.6956}{arXiv:1411.6956} (2014).
+\bibitem{mach} M. Mach\'a\v cek,
+A simple and rigorous method of modal and nonmodal linear stability
+analysis of Hagen-Poiseuille laminar flow in pipe,
+\emph{Phys. Scr.} \textbf{99} (2024), 105208.
+\bibitem{meseguer} A. Meseguer and L. N. Trefethen,
+Linearized pipe flow to Reynolds number $10^7$,
+\emph{J. Comput. Phys.} \textbf{186} (2003), 178--197.
+\bibitem{salwen} H. Salwen, F. W. Cotton and C. E. Grosch,
+Linear stability of Poiseuille flow in a circular pipe,
+\emph{J. Fluid Mech.} \textbf{98} (1980), 273--284.
+\bibitem{schmid} P. J. Schmid and D. S. Henningson,
+\emph{Stability and Transition in Shear Flows}, Springer, 2001.
+\bibitem{tref} L. N. Trefethen, A. E. Trefethen, S. C. Reddy
+and T. A. Driscoll, Hydrodynamic stability without eigenvalues,
+\emph{Science} \textbf{261} (1993), 578--584.
+\bibitem{walters} S. J. Walters and A. P. Bassom,
+The critical Reynolds number of plane Poiseuille flow: existence,
+rigorous enclosure, and spectral stability below it,
+\href{https://arxiv.org/abs/2612.03003}{arXiv:2612.03003} (2026).
+\bibitem{watanabe11} Y. Watanabe, K. Nagatou, M. Plum and M. T. Nakao,
+A computer-assisted stability proof for the Orr--Sommerfeld problem
+with Poiseuille flow, \emph{Nonlinear Theory Appl. IEICE}
+\textbf{2} (2011), 123--127.
+\bibitem{watanabe09} Y. Watanabe, M. Plum and M. T. Nakao,
+A computer-assisted instability proof for the Orr--Sommerfeld problem
+with Poiseuille flow, \emph{Z. Angew. Math. Mech.} \textbf{89}
+(2009), 5--18.
+\end{thebibliography}
+\end{document}

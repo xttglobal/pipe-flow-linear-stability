@@ -1,0 +1,41 @@
+check/tiles.txt.gz: OK
+check/tile.sh: OK
+tiling.py: OK
+n=1 [0.01,10000.0] boxes 18868 cells excluded 270 covered 827 HOLES 0
+n=2 [0.01,10000.0] boxes 3460 cells excluded 211 covered 374 HOLES 0
+n=3 [0.01,10000.0] boxes 2599 cells excluded 177 covered 328 HOLES 0
+n=4 [0.01,10000.0] boxes 1983 cells excluded 156 covered 264 HOLES 0
+n=5 [0.01,10000.0] boxes 1673 cells excluded 136 covered 249 HOLES 0
+n=6 [0.01,10000.0] boxes 1405 cells excluded 123 covered 203 HOLES 0
+n=7 [0.01,10000.0] boxes 1212 cells excluded 108 covered 176 HOLES 0
+n=8 [0.01,10000.0] boxes 1025 cells excluded 93 covered 151 HOLES 0
+n=9 [0.01,10000.0] boxes 897 cells excluded 90 covered 131 HOLES 0
+n=10 [0.01,10000.0] boxes 783 cells excluded 76 covered 114 HOLES 0
+n=11 [0.01,10000.0] boxes 680 cells excluded 130 covered 97 HOLES 0
+n=12 [0.01,10000.0] boxes 573 cells excluded 105 covered 82 HOLES 0
+n=13 [0.01,10000.0] boxes 444 cells excluded 101 covered 62 HOLES 0
+n=14 [0.01,10000.0] boxes 394 cells excluded 63 covered 52 HOLES 0
+n=15 [0.01,10000.0] boxes 338 cells excluded 57 covered 41 HOLES 0
+n=16 [0.01,10000.0] boxes 282 cells excluded 51 covered 32 HOLES 0
+n=17 [0.01,10000.0] boxes 238 cells excluded 47 covered 27 HOLES 0
+n=18 [0.01,10000.0] boxes 187 cells excluded 47 covered 17 HOLES 0
+n=19 [0.01,10000.0] boxes 168 cells excluded 39 covered 14 HOLES 0
+n=20 [0.01,10000.0] boxes 118 cells excluded 39 covered 6 HOLES 0
+n=21 [0.01,10000.0] boxes 102 cells excluded 35 covered 2 HOLES 0
+n=22 [0.01,10000.0] boxes 61 cells excluded 33 covered 1 HOLES 0
+n=23 [0.01,10000.0] boxes 47 cells excluded 30 covered 0 HOLES 0
+n=24 [0.01,10000.0] boxes 17 cells excluded 28 covered 0 HOLES 0
+n=25 [0.01,10000.0] boxes 0 cells excluded 26 covered 0 HOLES 0
+n=26 [0.01,10000.0] boxes 0 cells excluded 24 covered 0 HOLES 0
+n=27 [0.01,10000.0] boxes 0 cells excluded 21 covered 0 HOLES 0
+n=28 [0.01,10000.0] boxes 0 cells excluded 20 covered 0 HOLES 0
+n=29 [0.01,10000.0] boxes 0 cells excluded 19 covered 0 HOLES 0
+n=30 [0.01,10000.0] boxes 0 cells excluded 15 covered 0 HOLES 0
+n=31 [0.01,10000.0] boxes 0 cells excluded 14 covered 0 HOLES 0
+n=32 [0.01,10000.0] boxes 0 cells excluded 13 covered 0 HOLES 0
+n=33 [0.01,10000.0] boxes 0 cells excluded 12 covered 0 HOLES 0
+n=34 [0.01,10000.0] boxes 0 cells excluded 11 covered 0 HOLES 0
+n=35 [0.01,10000.0] boxes 0 cells excluded 9 covered 0 HOLES 0
+n=1 [0.01,10000.0] boxes 18867 cells excluded 258 covered 372 HOLES 1
+  hole (3000.0, 3816.7789096181764, 0.0, 0.1, [(-2.0524011587575717, -1.7524011587575716), (-1.7524011587575716, -1.3024011587575717)], [(1.3119166283198809, 1.3766834413969304)])
+== done

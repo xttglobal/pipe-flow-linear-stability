@@ -1,0 +1,9 @@
+stride 10001
+sign -1 cap 0 leaves 32768 checked 4 probes 4 extra 0 time 0.0094395
+sign -1 cap 1 leaves 23433 checked 6 probes 6 extra 0 time 0.014248
+sign 1 cap 0 leaves 61652 checked 12 probes 12 extra 0 time 0.02837
+sign 1 cap 1 leaves 59129 checked 18 probes 18 extra 0 time 0.042584
+unchanged control passed
+control 1 rejected
+control 2 rejected
+== sample

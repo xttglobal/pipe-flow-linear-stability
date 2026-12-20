@@ -1,0 +1,40 @@
+wall.sh: OK
+wall.cpp: OK
+wall.hpp: OK
+plane.hpp: OK
+propagate.hpp: OK
+model.hpp: OK
+../contour/low/coeff.hpp: OK
+build.sh: OK
+== root pos-ray
+root ray 1 n 1 ctrl 0 ord 15 divs 64 [0,1] [1,1.732051] [0,0.625] stride 1 part 0 of 1
+progress 2048 calls 2023 extra 0 sec 101.208
+progress 4096 calls 4067 extra 0 sec 196.543
+progress 6144 calls 6078 extra 0 sec 288.473
+progress 8192 calls 8126 extra 0 sec 386.423
+progress 10240 calls 10174 extra 0 sec 481.812
+progress 12288 calls 12222 extra 0 sec 572.591
+progress 14336 calls 14270 extra 0 sec 663.077
+progress 16384 calls 16318 extra 0 sec 763.995
+progress 18432 calls 18366 extra 0 sec 867.868
+leaves 20222 checked 20222 empty 66 extra 0 calls 20156 seconds 954.3606
+controls refused
+== done
+== root pos-cap
+root cap 1 n 1 ctrl 0 ord 15 divs 64 [0,1] [1,1.732051] [49,128] stride 1 part 0 of 1
+progress 2048 calls 1982 extra 0 sec 105.182
+progress 4096 calls 3994 extra 0 sec 200.9
+progress 6144 calls 6042 extra 0 sec 303.116
+progress 8192 calls 8090 extra 0 sec 400.935
+progress 10240 calls 10128 extra 0 sec 494.82
+progress 12288 calls 12098 extra 0 sec 581.248
+progress 14336 calls 14146 extra 0 sec 670.114
+progress 16384 calls 16194 extra 0 sec 769.535
+progress 18432 calls 18242 extra 0 sec 861.339
+progress 20480 calls 20290 extra 0 sec 955.411
+progress 22528 calls 22338 extra 0 sec 1047.59
+progress 24576 calls 24386 extra 0 sec 1138.29
+leaves 25146 checked 25146 empty 190 extra 0 calls 24956 seconds 1162.494
+controls refused
+== done
+== complete

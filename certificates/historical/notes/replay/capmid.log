@@ -1,0 +1,57 @@
+wall.sh: OK
+wall.cpp: OK
+wall.hpp: OK
+plane.hpp: OK
+propagate.hpp: OK
+model.hpp: OK
+../contour/low/coeff.hpp: OK
+build.sh: OK
+== root capmid
+root cap 1 n 0 ctrl 0 ord 15 divs 64 [0,1] [2,8] [35,128] [0,1] stride 1 part 0 of 1
+progress 2048 calls 1761 extra 0 sec 90.9196
+progress 4096 calls 3808 extra 0 sec 199.997
+progress 6144 calls 5790 extra 0 sec 305.551
+progress 8192 calls 7790 extra 0 sec 412.152
+progress 10240 calls 9780 extra 0 sec 491.063
+progress 12288 calls 11764 extra 0 sec 552.108
+progress 14336 calls 13782 extra 0 sec 613.325
+progress 16384 calls 15830 extra 0 sec 674.525
+progress 18432 calls 17878 extra 0 sec 736.185
+progress 20480 calls 19926 extra 0 sec 798.783
+progress 22528 calls 21974 extra 0 sec 860.337
+progress 24576 calls 24022 extra 0 sec 921.312
+progress 26624 calls 26070 extra 0 sec 982.734
+progress 28672 calls 28118 extra 0 sec 1044.16
+progress 30720 calls 30166 extra 0 sec 1105.8
+progress 32768 calls 32214 extra 0 sec 1167.52
+progress 34816 calls 34262 extra 0 sec 1229.14
+progress 36864 calls 36131 extra 0 sec 1285.35
+progress 38912 calls 38179 extra 0 sec 1346.91
+progress 40960 calls 40227 extra 0 sec 1408.91
+progress 43008 calls 42142 extra 0 sec 1480.1
+progress 45056 calls 44190 extra 0 sec 1555.03
+progress 47104 calls 46174 extra 0 sec 1630.04
+progress 49152 calls 48222 extra 0 sec 1719.36
+progress 51200 calls 50270 extra 0 sec 1806.58
+progress 53248 calls 52295 extra 0 sec 1890.34
+progress 55296 calls 54318 extra 0 sec 1970.02
+progress 57344 calls 56366 extra 0 sec 2051.16
+progress 59392 calls 58414 extra 0 sec 2133.55
+progress 61440 calls 60462 extra 0 sec 2221.22
+progress 63488 calls 62510 extra 0 sec 2316.19
+progress 65536 calls 64558 extra 0 sec 2406.67
+progress 67584 calls 66606 extra 0 sec 2477.35
+progress 69632 calls 68654 extra 0 sec 2542.53
+progress 71680 calls 70702 extra 0 sec 2607.34
+progress 73728 calls 72750 extra 0 sec 2671.43
+progress 75776 calls 74798 extra 0 sec 2739.64
+progress 77824 calls 76846 extra 0 sec 2823.77
+progress 79872 calls 78894 extra 0 sec 2930.65
+progress 81920 calls 80942 extra 0 sec 3034.43
+progress 83968 calls 82990 extra 0 sec 3108.92
+progress 86016 calls 85038 extra 0 sec 3172.07
+progress 88064 calls 87086 extra 0 sec 3235.72
+leaves 89492 checked 89492 empty 978 extra 0 calls 88514 seconds 3283.413
+controls refused
+== done
+== complete

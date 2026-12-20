@@ -1,0 +1,13 @@
+88dbce7411c07af8ab5ff3b65b22ad823ddc82520cbacb7d8de69a7321f99cf8  derivative.sh
+6976722d06f9a01097a3760eb597726feb7f08a54c392317362bce6d8f2be69f  deriv-build.sh
+7fa3b106dc5ff81dd7620cdd109db2a01b84115253cff9c5ac586b9a287f4384  derivative.cpp
+24fb400d6cbbd04f068a1463ca8a32d704940cdd4ff7df47cc9e460abfc93554  forms.py
+2e367256542173c3eb33af3e5064e213a73df30eff13b5bc97a1fedf7a2a865d  model.hpp
+f557bf60d9b49b04900103ae8d2ec3bf904bfaf77bf340fa88db58e5eb28b542  ../contour/outer/axis.hpp
+9ddc505fef8ae794e7404790d7292e1ca0c3680f0283d65727990f6d4ca7663b  ../contour/core/core.hpp
+a2033bec9a4a09bb395923b78b2c4c921bd0becf5bc6e4511689ffdf940fe7dc  ../contour/joint/ray.hpp
+21032def7a6fa67e7c6d294e2fc479550bb4ed20612a46a4d105b284ff4c8842  ../contour/joint/wide.hpp
+3f1d8e3d8cc7a02876eea878e0849f60673fe469bdc2224f45d87ba56e89d6e3  ../contour/joint/cert.cpp
+1ffcfd2c41a0ad4818143eca1829a18e1de17d6bee2c2669011a22f9f0a77c5e  ../contour/low/coeff.hpp
+c97e1c2af7356980dccb43e09666cf3944be51f74d03b418280750d2f3b051dd  ../contour/low/metric.hpp
+5eec9747055bc548312d860b0ad1f2e4f1b29b2a078f1b3f57eb4ef82100c609  ../contour/low/make.py

@@ -1,0 +1,20 @@
+part.sh: OK
+wall.cpp: OK
+wall.hpp: OK
+plane.hpp: OK
+propagate.hpp: OK
+model.hpp: OK
+../contour/low/coeff.hpp: OK
+build.sh: OK
+finite.hpp: OK
+root ray 1 n 0 ctrl 0 ord 15 divs 64 [0,1] [2,49] [0,0.5] [0,1] stride 1 part 1 of 5
+progress 2048 calls 2040 extra 0 sec 45.2152
+progress 4096 calls 4088 extra 0 sec 91.0065
+progress 6144 calls 6114 extra 0 sec 137.263
+progress 8192 calls 8162 extra 0 sec 183.487
+progress 10240 calls 10210 extra 0 sec 230.593
+progress 12288 calls 12258 extra 0 sec 277.866
+leaves 65589 checked 13118 empty 30 extra 0 calls 13088 seconds 296.7846
+controls refused
+== done
+== complete
